@@ -1,0 +1,14 @@
+body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial; margin: 0; }
+.container { max-width: 960px; margin: 0 auto; padding: 24px; }
+.nav { display: flex; gap: 16px; padding: 12px 24px; border-bottom: 1px solid #eee; }
+.nav a { text-decoration: none; color: #003366; font-weight: 600; }
+.card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.btn { background: #003366; color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+.input { padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; width: 100%; }
+.label { font-weight: 600; margin-bottom: 6px; display: block; }
+.grid { display: grid; gap: 12px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #eee; padding: 8px; text-align: left; }
+h1, h2, h3 { color: #003366; }
+.badge { background:#eef2ff; color:#3730a3; padding:4px 8px; border-radius:999px; font-size:12px; }

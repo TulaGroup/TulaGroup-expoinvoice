@@ -1,0 +1,55 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String
+  role      Role     @default(CLIENT)
+  createdAt DateTime @default(now())
+  invoices  Invoice[]
+  receipts  Receipt[]
+  trips     Trip[]
+}
+
+model Invoice {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
+  number     String
+  customer   String
+  email      String
+  items      Json
+  total      Float
+  status     String   @default("DRAFT")
+  mollieUrl  String?
+  createdAt  DateTime @default(now())
+}
+
+model Receipt {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
+  blobUrl    String
+  filename   String
+  amount     Float?
+  vat        Float?
+  supplier   String?
+  createdAt  DateTime @default(now())
+}
+
+model Trip {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
+  date       DateTime @default(now())
+  startLat   Float
+  startLng   Float
+  endLat     Float
+  endLng     Float
+  distanceKm Float
+  note       String?
+}
+
+enum Role { ADMIN CLIENT }
