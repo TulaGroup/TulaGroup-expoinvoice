@@ -169,7 +169,8 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:1
 .vitem .row{display:flex;gap:12px;align-items:flex-start}
 .vitem .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none}
 .vitem .tx{flex:1;min-width:0}
-.vitem .btns{display:flex;gap:8px;margin-top:10px}
+.vitem .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vitem .btns .btn{flex:1 1 auto;width:auto}
 .vitem .btns .btn{padding:8px 10px;font-size:13.5px}
 .log{margin:10px 0 0;padding:8px 10px;background:var(--bg);border-radius:10px;font-size:12px;color:var(--muted);list-style:none}
 .log li+li{margin-top:2px}
@@ -331,7 +332,24 @@ nl:{
   woz_todo:["Controleer of de WOZ-waarde past bij vergelijkbare woningen in je buurt (vraag het taxatieverslag op bij de gemeente).","Vind je de waarde te hoog? Maak gratis bezwaar bij de gemeente.","Betaal in één keer of kies automatische incasso in termijnen.","Huurder? De WOZ-waarde telt mee voor de maximale huurprijs van je woning."],
   woz_when:"Bezwaar tegen de WOZ-waarde kan tot en met {date}.",
   woz_if:"Na de bezwaartermijn staat de WOZ-waarde voor dit jaar vast. Betaal je niet op tijd, dan volgt een aanmaning met kosten en later een dwangbevel.",
-  woz_dl:"Laatste dag bezwaar WOZ-waarde"
+  woz_dl:"Laatste dag bezwaar WOZ-waarde",
+  amountNA:"Volgt uit aangifte",
+  bizNote:"Dit is een zakelijke brief. ExpoLife deelt hem niet automatisch met ExpoInvoice of je boekhouding. Wil je dat, deel hem dan zelf vanuit je kluis.",
+  shareExpoInvoice:"ExpoInvoice (je zakelijke omgeving)",
+  cjib_title:"Verkeersboete (CJIB)",
+  cjib_short:"CJIB • te betalen",
+  cjib_what:"Dit is een verkeersboete van het CJIB voor de kentekenhouder, bijvoorbeeld voor te hard rijden. De boete gaat naar de kentekenhouder, ook als iemand anders reed. Het bedrag is {amount}, inclusief administratiekosten.",
+  cjib_todo:["Controleer de datum, plaats, het kenteken en de overtreding in de brief.", "Eens? Betaal {amount} vóór de vervaldatum, met het betalingskenmerk uit de brief.", "Niet eens? Stel beroep in bij de officier van justitie. Je moet het bedrag dan eerst als zekerheid betalen; je krijgt het terug als je gelijk krijgt."],
+  cjib_when:"Betaal uiterlijk {date}. Beroep instellen kan tot en met {date2}.",
+  cjib_if:"Na de vervaldatum krijg je een eerste aanmaning en wordt de boete 50% hoger. Betaal je dan nog niet, dan volgt een tweede aanmaning met nog eens 100% verhoging. Daarna kan het CJIB beslag leggen of andere dwangmiddelen inzetten, zoals het innemen van je rijbewijs.",
+  cjib_dl:"Vervaldatum verkeersboete",
+  btw_title:"Herinnering aangifte omzetbelasting (btw)",
+  btw_short:"Belastingdienst • zakelijk",
+  btw_what:"De Belastingdienst heeft je btw-aangifte over het vorige kwartaal nog niet ontvangen. Als zzp'er doe je elk kwartaal aangifte, ook als je niets hoeft te betalen. Het bedrag volgt uit je eigen aangifte.",
+  btw_todo:["Doe de aangifte zo snel mogelijk via Mijn Belastingdienst Zakelijk, uiterlijk op de datum in de brief.", "Betaal het btw-bedrag dat uit je aangifte komt, met het betalingskenmerk van die aangifte.", "Twijfel je over je cijfers of mis je bonnen en facturen? Laat Sagor de aangifte doen."],
+  btw_when:"Doe de aangifte uiterlijk {date}.",
+  btw_if:"De Belastingdienst kan een boete opleggen omdat je te laat bent. Ook kan de Belastingdienst het btw-bedrag zelf schatten en een naheffingsaanslag sturen; die kan hoger zijn dan je echte bedrag.",
+  btw_dl:"Btw-aangifte indienen"
 },
 en:{
   conceptLabel:"Concept • Demo data",
@@ -442,7 +460,24 @@ en:{
   woz_todo:["Check whether the WOZ value matches similar homes in your area (request the valuation report from the municipality).","Think the value is too high? Object to the municipality free of charge.","Pay in one go or choose a direct debit in instalments.","Tenant? The WOZ value counts towards the maximum rent of your home."],
   woz_when:"You can object to the WOZ value until {date}.",
   woz_if:"After the objection period, the WOZ value for this year is final. If you do not pay on time, a reminder with costs follows and later an enforcement order (dwangbevel).",
-  woz_dl:"Last day to object, WOZ value"
+  woz_dl:"Last day to object, WOZ value",
+  amountNA:"Follows from return",
+  bizNote:"This is a business letter. ExpoLife does not share it automatically with ExpoInvoice or your bookkeeping. If you want that, share it yourself from your vault.",
+  shareExpoInvoice:"ExpoInvoice (your business environment)",
+  cjib_title:"Traffic fine (CJIB)",
+  cjib_short:"CJIB • to pay",
+  cjib_what:"This is a traffic fine from the CJIB for the registered keeper of the vehicle, for example for speeding. The fine goes to the registered keeper, even if someone else was driving. The amount is {amount}, including administration costs.",
+  cjib_todo:["Check the date, place, number plate and offence in the letter.", "Agree? Pay {amount} before the due date, using the payment reference in the letter.", "Disagree? Appeal to the public prosecutor (officier van justitie). You must first pay the amount as a security deposit; you get it back if you are proven right."],
+  cjib_when:"Pay no later than {date}. You can appeal until {date2}.",
+  cjib_if:"After the due date you receive a first reminder and the fine goes up by 50%. If you still do not pay, a second reminder follows with another 100% increase. After that the CJIB can seize assets or use other enforcement measures, such as taking your driving licence.",
+  cjib_dl:"Due date, traffic fine",
+  btw_title:"Reminder: VAT return (btw)",
+  btw_short:"Tax Administration • business",
+  btw_what:"The Tax Administration has not yet received your VAT return for the previous quarter. As a self-employed person (zzp) you file a return every quarter, even if you have nothing to pay. The amount follows from your own return.",
+  btw_todo:["File the return as soon as possible via Mijn Belastingdienst Zakelijk, no later than the date in the letter.", "Pay the VAT amount that results from your return, using the payment reference for that return.", "Unsure about your figures, or missing receipts and invoices? Let Sagor file the return."],
+  btw_when:"File the return no later than {date}.",
+  btw_if:"The Tax Administration can impose a fine because you are late. It can also estimate the VAT amount itself and send an additional assessment (naheffingsaanslag), which may be higher than your actual amount.",
+  btw_dl:"Submit VAT return"
 },
 sq:{
   conceptLabel:"Koncept • Të dhëna demo",
@@ -553,7 +588,24 @@ sq:{
   woz_todo:["Kontrollo nëse vlera WOZ përputhet me banesa të ngjashme në lagjen tënde (kërko raportin e vlerësimit te komuna).","Mendon se vlera është shumë e lartë? Bëj kundërshtim falas te komuna.","Paguaj menjëherë ose zgjidh debitim automatik me këste.","Je me qira? Vlera WOZ ndikon në qiranë maksimale të banesës."],
   woz_when:"Kundërshtimi kundër vlerës WOZ mund të bëhet deri më {date}.",
   woz_if:"Pas afatit të kundërshtimit, vlera WOZ për këtë vit bëhet përfundimtare. Nëse nuk paguan në kohë, vjen një paralajmërim me kosto dhe më vonë urdhër për ekzekutim (dwangbevel).",
-  woz_dl:"Dita e fundit për kundërshtim, vlera WOZ"
+  woz_dl:"Dita e fundit për kundërshtim, vlera WOZ",
+  amountNA:"Del nga deklarata",
+  bizNote:"Kjo është një letër biznesi. ExpoLife nuk e ndan automatikisht me ExpoInvoice ose me kontabilitetin tënd. Nëse do, ndaje vetë nga kasaforta.",
+  shareExpoInvoice:"ExpoInvoice (mjedisi yt i biznesit)",
+  cjib_title:"Gjobë trafiku (CJIB)",
+  cjib_short:"CJIB • për t'u paguar",
+  cjib_what:"Kjo është një gjobë trafiku nga CJIB për mbajtësin e targës, për shembull për tejkalim të shpejtësisë. Gjoba i shkon mbajtësit të targës, edhe nëse makinën e ngiste dikush tjetër. Shuma është {amount}, përfshirë kostot administrative.",
+  cjib_todo:["Kontrollo datën, vendin, targën dhe shkeljen në letër.", "Pajtohesh? Paguaj {amount} para afatit, me numrin e pagesës nga letra.", "Nuk pajtohesh? Bëj ankesë (beroep) te prokurori (officier van justitie). Për këtë duhet ta paguash shumën më parë si garanci; e merr mbrapsht nëse të jepet e drejta."],
+  cjib_when:"Paguaj më së voni më {date}. Ankesa mund të bëhet deri më {date2}.",
+  cjib_if:"Pas afatit merr paralajmërimin e parë dhe gjoba rritet me 50%. Nëse përsëri nuk paguan, vjen paralajmërimi i dytë me një rritje tjetër prej 100%. Pas kësaj CJIB mund të bëjë sekuestrim ose të përdorë masa të tjera detyruese, si marrjen e patentës.",
+  cjib_dl:"Afati i pagesës, gjoba e trafikut",
+  btw_title:"Kujtesë: deklarata e TVSH-së (btw)",
+  btw_short:"Belastingdienst • biznes",
+  btw_what:"Belastingdienst ende nuk e ka marrë deklaratën tënde të TVSH-së për tremujorin e kaluar. Si zzp bën deklaratë çdo tremujor, edhe kur nuk ke asgjë për të paguar. Shuma del nga deklarata jote.",
+  btw_todo:["Bëje deklaratën sa më shpejt përmes Mijn Belastingdienst Zakelijk, më së voni në datën e shënuar në letër.", "Paguaj shumën e TVSH-së që del nga deklarata, me numrin e pagesës të asaj deklarate.", "Nuk je i/e sigurt për shifrat ose të mungojnë fatura? Le ta bëjë Sagor deklaratën."],
+  btw_when:"Bëje deklaratën më së voni më {date}.",
+  btw_if:"Belastingdienst mund të vendosë një gjobë sepse je vonë. Gjithashtu Belastingdienst mund ta vlerësojë vetë shumën e TVSH-së dhe të dërgojë një vlerësim shtesë (naheffingsaanslag), i cili mund të jetë më i lartë se shuma jote e vërtetë.",
+  btw_dl:"Dorëzimi i deklaratës së TVSH-së"
 },
 mk:{
   conceptLabel:"Концепт • Демо податоци",
@@ -664,15 +716,32 @@ mk:{
   woz_todo:["Провери дали WOZ-вредноста одговара на слични домови во твоето соседство (побарај го извештајот за проценка од општината).","Мислиш дека вредноста е превисока? Поднеси бесплатен приговор до општината.","Плати одеднаш или избери автоматско задолжување на рати.","Под кирија? WOZ-вредноста влијае на максималната кирија за твојот дом."],
   woz_when:"Приговор против WOZ-вредноста може да се поднесе до {date}.",
   woz_if:"По рокот за приговор, WOZ-вредноста за оваа година станува конечна. Ако не платиш навреме, следува опомена со трошоци, а подоцна и решение за присилна наплата (dwangbevel).",
-  woz_dl:"Последен ден за приговор, WOZ-вредност"
+  woz_dl:"Последен ден за приговор, WOZ-вредност",
+  amountNA:"Произлегува од пријавата",
+  bizNote:"Ова е деловно писмо. ExpoLife не го споделува автоматски со ExpoInvoice или со твоето сметководство. Ако сакаш, сподели го сам/а од сефот.",
+  shareExpoInvoice:"ExpoInvoice (твојата деловна околина)",
+  cjib_title:"Сообраќајна казна (CJIB)",
+  cjib_short:"CJIB • за плаќање",
+  cjib_what:"Ова е сообраќајна казна од CJIB за носителот на регистрацијата, на пример за пребрзо возење. Казната оди до носителот на регистрацијата, дури и ако некој друг го возел автомобилот. Износот е {amount}, вклучувајќи административни трошоци.",
+  cjib_todo:["Провери ги датумот, местото, регистрацијата и прекршокот во писмото.", "Се согласуваш? Плати {amount} пред рокот, со бројот за плаќање од писмото.", "Не се согласуваш? Поднеси жалба (beroep) до јавниот обвинител (officier van justitie). За тоа прво мора да го уплатиш износот како гаранција; го добиваш назад ако се покаже дека си во право."],
+  cjib_when:"Плати најдоцна до {date}. Жалба може да се поднесе до {date2}.",
+  cjib_if:"По рокот добиваш прва опомена и казната се зголемува за 50%. Ако пак не платиш, следува втора опомена со уште 100% зголемување. Потоа CJIB може да изврши запленување или да примени други присилни мерки, како одземање на возачката дозвола.",
+  cjib_dl:"Рок за плаќање, сообраќајна казна",
+  btw_title:"Потсетник: пријава за ДДВ (btw)",
+  btw_short:"Belastingdienst • деловно",
+  btw_what:"Belastingdienst сè уште ја нема добиено твојата пријава за ДДВ за претходниот квартал. Како zzp поднесуваш пријава секој квартал, дури и кога немаш ништо да платиш. Износот произлегува од твојата пријава.",
+  btw_todo:["Поднеси ја пријавата што побрзо преку Mijn Belastingdienst Zakelijk, најдоцна до датумот во писмото.", "Плати го износот на ДДВ што произлегува од пријавата, со бројот за плаќање на таа пријава.", "Не си сигурен/на за бројките или ти недостасуваат сметки и фактури? Нека Sagor ја направи пријавата."],
+  btw_when:"Поднеси ја пријавата најдоцна до {date}.",
+  btw_if:"Belastingdienst може да ти изрече казна затоа што доцниш. Исто така, Belastingdienst може сам да го процени износот на ДДВ и да ти испрати дополнително решение (naheffingsaanslag), кое може да биде повисоко од твојот вистински износ.",
+  btw_dl:"Поднесување пријава за ДДВ"
 }
 };
 
 /* Zinnen waarover ik twijfel (graag laten controleren door een moedertaalspreker,
    bij voorkeur iemand met kennis van Nederlandse belastingtermen). */
 const FLAGS = {
-  sq:["welcomeSub","prof_employee","prof_zzp","dom_mobility","consSub","vab_title","vab_if","toe_title","toe_todo","toe_if","woz_what","woz_if","sgConsent","shareConsent","f_family","privateRule","log"],
-  mk:["welcomeSub","prof_employee","prof_zzp","dom_mobility","vab_title","vab_if","toe_title","toe_what","toe_if","woz_what","woz_if","sgConsent","pwFine","shareConsent","log"],
+  sq:["welcomeSub","prof_employee","prof_zzp","dom_mobility","consSub","vab_title","vab_if","toe_title","toe_todo","toe_if","woz_what","woz_if","sgConsent","shareConsent","f_family","privateRule","log","cjib_todo","cjib_if","btw_what","btw_if","shareExpoInvoice"],
+  mk:["welcomeSub","prof_employee","prof_zzp","dom_mobility","vab_title","vab_if","toe_title","toe_what","toe_if","woz_what","woz_if","sgConsent","pwFine","shareConsent","log","cjib_what","cjib_todo","cjib_if","btw_if","bizNote"],
   nl:[], en:["toe_short"]
 };
 
@@ -692,12 +761,26 @@ const LETTERS = {
        sources:[
         {name:"Wet waardering onroerende zaken (Wet WOZ)", url:"https://wetten.overheid.nl/BWBR0007119/"},
         {name:"Overheid.nl – WOZ-waarde en bezwaar", url:"https://www.overheid.nl/"},
-        {name:"Algemene wet bestuursrecht, art. 6:7 (bezwaartermijn 6 weken)", url:"https://wetten.overheid.nl/BWBR0005537/"}]}
+        {name:"Algemene wet bestuursrecht, art. 6:7 (bezwaartermijn 6 weken)", url:"https://wetten.overheid.nl/BWBR0005537/"}]},
+  cjib:{dom:"mobility", sender:"CJIB", ago:5, amount:123, icon:"car", color:"ic-violet",
+       sources:[
+        {name:"CJIB – Verkeersboete betalen of beroep instellen", url:"https://www.cjib.nl/"},
+        {name:"Wet administratiefrechtelijke handhaving verkeersvoorschriften (Wahv)", url:"https://wetten.overheid.nl/zoeken?keyword=Wahv"}]},
+  btw:{dom:"work", sender:"Belastingdienst", ago:3, amount:null, icon:"chart", color:"ic-green", biz:true,
+       sources:[
+        {name:"Belastingdienst – Btw-aangifte doen en betalen (zoek op ‘aangifte omzetbelasting’)", url:"https://www.belastingdienst.nl/"},
+        {name:"Wet op de omzetbelasting 1968", url:"https://wetten.overheid.nl/zoeken?keyword=Wet%20op%20de%20omzetbelasting%201968"},
+        {name:"Algemene wet inzake rijksbelastingen (AWR) – verzuimboete, naheffingsaanslag", url:"https://wetten.overheid.nl/BWBR0002320/"}]}
 };
+/* Welke brieven passen bij welk profiel ("Voor jou" + volgorde in de lijst) */
+const MATCH = {vab:["employee","zzp"], toe:["employee","family","tenant"], woz:["tenant"], cjib:[], btw:["zzp"]};
+function forMe(id){ return MATCH[id].some(p=>S.profile.indexOf(p)>=0); }
 /* Originele brieven: altijd Nederlands (zo komen ze binnen). */
 const ORIG = {
   vab:"BELASTINGDIENST\nVoorlopige aanslag inkomstenbelasting en premie volksverzekeringen {y}\nAanslagnummer: 0000.00.000.H.{yy}01 (demo)\nDagtekening: {ld}\n\nGeachte heer/mevrouw,\n\nU ontvangt een voorlopige aanslag over {y}. Wij hebben deze berekend met de gegevens die bij ons bekend zijn. Het te betalen bedrag is {amount}. U betaalt dit in termijnen; de eerste termijn moet uiterlijk {date} zijn betaald.\n\nKloppen de gegevens niet? Pas uw voorlopige aanslag dan aan via Mijn Belastingdienst.\n\n— Voorbeeldbrief, geen echt document —",
   toe:"BELASTINGDIENST / TOESLAGEN\nDefinitieve berekening zorgtoeslag {y2}\nKenmerk: 0000000000 (demo)\nDagtekening: {ld}\n\nGeachte heer/mevrouw,\n\nWij hebben uw zorgtoeslag over {y2} definitief berekend. Uw inkomen was hoger dan waarmee wij rekenden. U moet {amount} terugbetalen. Hoe en wanneer u betaalt, leest u in de bijlage.\n\nBent u het niet eens met deze beslissing? Dan kunt u binnen 6 weken na de datum van deze brief bezwaar maken.\n\n— Voorbeeldbrief, geen echt document —",
+  cjib:"CENTRAAL JUSTITIEEL INCASSOBUREAU (CJIB)\nBeschikking verkeersboete (Wahv)\nCJIB-nummer: 0000 0000 0000 0000 (demo)\nDagtekening: {ld}\n\nOvertreding: snelheid overschreden binnen de bebouwde kom (demo)\nTe betalen: {amount} (inclusief administratiekosten)\nVervaldatum: {date}\n\nBent u het niet eens met deze beschikking? Dan kunt u binnen 6 weken na de dagtekening beroep instellen bij de officier van justitie.\n\n— Voorbeeldbrief, geen echt document —",
+  btw:"BELASTINGDIENST\nHerinnering aangifte omzetbelasting\nOmzetbelastingnummer: NL000000000B01 (demo)\nDagtekening: {ld}\n\nGeachte heer/mevrouw,\n\nWij hebben uw aangifte omzetbelasting over het vorige tijdvak nog niet ontvangen. Wij verzoeken u de aangifte alsnog uiterlijk {date} te doen en het verschuldigde bedrag te betalen.\n\nDoet u geen aangifte, dan kunnen wij een verzuimboete opleggen en de verschuldigde belasting vaststellen met een naheffingsaanslag.\n\n— Voorbeeldbrief, geen echt document —",
   woz:"GEMEENTE DEN HAAG\nAanslag gemeentelijke belastingen {y} en WOZ-beschikking\nAanslagnummer: 0000000000 (demo)\nDagtekening: {ld}\n\nVastgestelde WOZ-waarde: {woz} (waardepeildatum 1 januari {yp})\nTotaal te betalen: {amount}\n\nBent u het niet eens met de WOZ-waarde of de aanslag? Dan kunt u binnen 6 weken na de dagtekening bezwaar maken.\n\n— Voorbeeldbrief, geen echt document —"
 };
 const PLANS = [
@@ -801,14 +884,16 @@ function letterDate(id){ return addDays(today(), -LETTERS[id].ago); }
 function deadline(id){
   const ld = letterDate(id);
   if(id==="vab"){ return new Date(ld.getFullYear(), ld.getMonth()+2, 0); } /* laatste dag van de volgende maand */
+  if(id==="cjib") return addDays(ld, 56); /* vervaldatum: 8 weken na dagtekening */
+  if(id==="btw") return addDays(ld, 14);  /* demo: datum zoals in de herinnering */
   return addDays(ld, 42); /* 6 weken na dagtekening */
 }
 function lp(id){ const ld = letterDate(id), y = ld.getFullYear();
-  return {amount:money(LETTERS[id].amount), date:fmtDate(deadline(id)), woz:money0(LETTERS[id].woz||0),
+  return {amount:LETTERS[id].amount==null ? tt("amountNA") : money(LETTERS[id].amount), date:fmtDate(deadline(id)), date2:fmtDate(addDays(ld, 42)), woz:money0(LETTERS[id].woz||0),
           y:y, y2:y-2, yy:String(y).slice(2), yp:y-1, ld:fmtDate(ld)}; }
 function daysTo(d){ return Math.round((d - today())/86400000); }
 function planName(id){ return tt("plan_"+id); }
-function whoName(w){ return w==="sagor" ? tt("shareSagor") : tt("sharePartner"); }
+function whoName(w){ return w==="sagor" ? tt("shareSagor") : w==="expoinvoice" ? tt("shareExpoInvoice") : tt("sharePartner"); }
 function inVault(id){ return S.vault.find(v=>v.id===id); }
 function inAgenda(id){ return S.agenda.find(a=>a.id===id); }
 
@@ -874,7 +959,7 @@ function vHome(){
     '<button type="button" class="scanhero" data-act="nav" data-v="scan"><span class="ic">'+ic("scan",26)+'</span><span><b>'+t("scanCta")+'</b><span>'+t("scanCtaSub")+'</span></span></button>'+
     '<div class="statusrow">'+status+'<span class="muted small">'+ic("lock",14)+' '+t("private")+'</span></div>'+
     '<h2>'+t("upcoming")+'</h2>'+(ag.length ? '<div class="stack">'+ag.map(deadlineRow).join("")+'</div>' : '<div class="empty">'+t("noDeadlines")+'</div>')+
-    (S.vault.length ? '<h2>'+t("recentDocs")+'</h2><div class="stack">'+S.vault.slice(-2).reverse().map(v=>'<button type="button" class="letterpick" data-act="open" data-v="'+v.id+'"><span class="ic '+LETTERS[v.id].color+'">'+ic(LETTERS[v.id].icon)+'</span><span class="tx"><b>'+t(v.id+"_title",lp(v.id))+'</b><span>'+esc(LETTERS[v.id].sender)+'</span></span><span class="tag '+(v.shared.length?"shared":"priv")+'">'+(v.shared.length?t("sharedWith",{who:esc(whoName(v.shared[0]))}):t("private"))+'</span></button>').join("")+'</div>' : '')+
+    (S.vault.length ? '<h2>'+t("recentDocs")+'</h2><div class="stack">'+S.vault.slice(-2).reverse().map(v=>'<button type="button" class="letterpick" data-act="open" data-v="'+v.id+'"><span class="ic '+LETTERS[v.id].color+'">'+ic(LETTERS[v.id].icon)+'</span><span class="tx"><b>'+t(v.id+"_title",lp(v.id))+'</b><span>'+esc(LETTERS[v.id].sender)+'</span></span><span class="tag '+(v.shared.length?"shared":"priv")+'">'+(v.shared.length?t("sharedWith",{who:esc(v.shared.map(whoName).join(", "))}):t("private"))+'</span></button>').join("")+'</div>' : '')+
     '<h2 class="sr">Sagor</h2><div class="sagorcard" style="margin-top:18px">'+ic("brief",22)+'<span>'+t("sagorBanner")+(S.profile.indexOf("zzp")>=0?' <span class="tag you">'+t("forYou")+'</span>':'')+'</span></div>'+
     '<p class="foot">ExpoLife • Tula Group • '+esc(tt("conceptLabel"))+'</p>';
 }
@@ -882,9 +967,9 @@ function vScan(){
   return '<h1>'+t("scanTitle")+'</h1><p class="muted">'+t("scanSub")+'</p>'+
     '<div class="uprow"><button type="button" class="upbtn" data-act="demoOnly">'+ic("camera",24)+t("takePhoto")+'</button><button type="button" class="upbtn" data-act="demoOnly">'+ic("upload",24)+t("uploadFile")+'</button></div>'+
     '<h2>'+t("samples")+'</h2><div class="stack">'+
-    Object.keys(LETTERS).map(id=>{ const L = LETTERS[id], done = S.explained.indexOf(id)>=0;
+    Object.keys(LETTERS).sort((a,b)=>forMe(b)-forMe(a)).map(id=>{ const L = LETTERS[id], done = S.explained.indexOf(id)>=0;
       const tag = done ? '<span class="tag priv">'+t("tagDone")+'</span>' : (S.plan ? '<span class="tag you">'+esc(planName(S.plan))+'</span>' : (S.explained.length===0 ? '<span class="tag free">'+t("tagFree")+'</span>' : '<span class="tag lock">'+t("tagLocked")+'</span>'));
-      return '<button type="button" class="letterpick" data-act="pick" data-v="'+id+'"><span class="ic '+L.color+'">'+ic(L.icon)+'</span><span class="tx"><b>'+t(id+"_title",lp(id))+'</b><span>'+t(id+"_short")+'</span></span>'+tag+'</button>'; }).join("")+
+      return '<button type="button" class="letterpick" data-act="pick" data-v="'+id+'"><span class="ic '+L.color+'">'+ic(L.icon)+'</span><span class="tx"><b>'+t(id+"_title",lp(id))+'</b><span>'+t(id+"_short")+(forMe(id)?' <span class="tag you">'+t("forYou")+'</span>':'')+'</span></span>'+tag+'</button>'; }).join("")+
     '</div>';
 }
 function vBlocked(id){
@@ -899,11 +984,12 @@ function vReading(id){
 function vExplain(id){
   const L = LETTERS[id], p = lp(id), ag = inAgenda(id), va = inVault(id);
   const tenant = S.profile.indexOf("tenant")>=0;
-  const todo = tl(id+"_todo", p).map((s,i)=> '<li>'+s+(id==="woz" && i===3 && tenant ? ' <span class="tag you">'+t("forYou")+'</span>' : '')+'</li>').join("");
+  const todo = tl(id+"_todo", p).map((s,i)=> '<li>'+s+((id==="woz" && i===3 && tenant) || (id==="btw" && i===2 && S.profile.indexOf("zzp")>=0) ? ' <span class="tag you">'+t("forYou")+'</span>' : '')+'</li>').join("");
   return '<button type="button" class="back" data-act="nav" data-v="home">'+ic("left",16)+t("back")+'</button>'+
     '<div class="card"><div class="lhead"><span class="ic '+L.color+'">'+ic(L.icon,22)+'</span><div><h1 style="font-size:19px;margin:0">'+t(id+"_title",p)+'</h1><span class="small muted">'+t("from")+': '+esc(L.sender)+'</span></div></div>'+
     '<div class="facts"><div class="fact"><span>'+t("amount")+'</span><b>'+esc(p.amount)+'</b></div><div class="fact"><span>'+t("letterDate")+'</span><b>'+esc(fmtDate(letterDate(id),{day:"numeric",month:"short",year:"numeric"}))+'</b></div></div></div>'+
     '<div class="stack" style="margin-top:12px">'+
+      (L.biz ? '<div class="note warn">'+ic("shield",18)+'<span>'+t("bizNote")+'</span></div>' : '')+
       '<div class="card"><div class="sec-h"><span class="n">1</span><h3>'+t("exWhat")+'</h3></div><p style="margin:0">'+t(id+"_what",p)+'</p></div>'+
       '<div class="card"><div class="sec-h"><span class="n">2</span><h3>'+t("exTodo")+'</h3></div><ol class="todo">'+todo+'</ol></div>'+
       '<div class="deadline"><div class="sec-h"><span class="n" style="background:#fff;color:var(--orange)">3</span><h3>'+t("exWhen")+'</h3></div><b>'+t(id+"_when",p)+'</b></div>'+
@@ -961,7 +1047,8 @@ function vVault(){
       const tags = v.shared.length ? v.shared.map(w=>'<span class="tag shared">'+t("sharedWith",{who:esc(whoName(w))})+'</span>').join(" ") : '<span class="tag priv">'+ic("lock",11)+' '+t("private")+'</span>';
       return '<div class="vitem"><div class="row"><span class="ic '+L.color+'">'+ic(L.icon)+'</span><div class="tx"><b style="color:var(--navy);font-size:14px">'+t(v.id+"_title",lp(v.id))+'</b><br><span class="small muted">'+esc(L.sender)+'</span><div style="margin-top:6px">'+tags+'</div></div></div>'+
         '<div class="btns"><button type="button" class="btn sec" data-act="open" data-v="'+v.id+'">'+t("openEx")+'</button>'+
-        (v.shared.length ? '<button type="button" class="btn sec" data-act="unshare" data-v="'+v.id+'">'+t("stopShare")+'</button>' : '<button type="button" class="btn sec" data-act="share" data-v="'+v.id+'">'+ic("share",16)+t("share")+'</button>')+'</div>'+
+        '<button type="button" class="btn sec" data-act="share" data-v="'+v.id+'">'+ic("share",16)+t("share")+'</button>'+
+        (v.shared.length ? '<button type="button" class="btn sec" data-act="unshare" data-v="'+v.id+'">'+t("stopShare")+'</button>' : '')+'</div>'+
         '<ul class="log" aria-label="'+esc(tt("log"))+'"><li><b>'+t("log")+'</b></li>'+v.log.map(e=>'<li>'+logLine(e)+'</li>').join("")+'</ul></div>'; }).join("")+'</div>'
     : '<div class="empty">'+t("vtEmpty")+'</div>')+
     '<div class="note" style="margin-top:14px">'+ic("shield",18)+'<span>'+t("privateRule")+'</span></div>';
@@ -1030,7 +1117,7 @@ function renderLayer(){
     h += '<div class="overlay" data-act="closeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" data-stop="1"><div class="grab"></div>'+
       '<h1 id="shT" style="font-size:19px">'+t("shareTitle")+'</h1><p class="small muted">'+t(id+"_title",lp(id))+'</p>'+
       '<h3 style="margin-top:12px">'+t("shareWith")+'</h3><div class="stack">'+
-      ["sagor","partner"].map(o=>'<button type="button" class="choice" data-act="shWho" data-v="'+o+'" aria-pressed="'+(w===o)+'"><span class="ic '+(o==="sagor"?"ic-blue":"ic-red")+'">'+ic(o==="sagor"?"brief":"people")+'</span><span class="tx"><b>'+esc(whoName(o))+'</b></span><span class="tick">'+(w===o?ic("check",14):"")+'</span></button>').join("")+
+      ["sagor","partner","expoinvoice"].map(o=>'<button type="button" class="choice" data-act="shWho" data-v="'+o+'" aria-pressed="'+(w===o)+'"><span class="ic '+({sagor:"ic-blue",partner:"ic-red",expoinvoice:"ic-green"}[o])+'">'+ic({sagor:"brief",partner:"people",expoinvoice:"doc"}[o])+'</span><span class="tx"><b>'+esc(whoName(o))+'</b></span><span class="tick">'+(w===o?ic("check",14):"")+'</span></button>').join("")+
       '</div><label class="check" style="margin-top:12px"><input type="checkbox" data-chg="shok"'+(UI.sheet.ok?" checked":"")+'><span>'+t("shareConsent",{who:esc(whoName(w))})+'</span></label>'+
       '<div class="actions"><button type="button" class="btn" id="shgo" data-act="shConfirm"'+(UI.sheet.ok?"":" disabled")+'>'+ic("share",18)+t("shareConfirm")+'</button><button type="button" class="btn ghost" data-act="closeSheet">'+t("cancel")+'</button></div></div></div>';
   }
