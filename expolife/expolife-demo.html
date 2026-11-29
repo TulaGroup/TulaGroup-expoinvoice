@@ -192,6 +192,20 @@ mark.rv::after{content:" ⚑";font-size:.8em;color:#8A6A00}
 .ic-orange{background:var(--orange-s);color:var(--orange)}
 .ic-red{background:var(--red-s);color:var(--red)}
 .ic-violet{background:var(--violet-s);color:#5B3FC4}
+.modgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mod{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);min-width:0}
+.mod .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:2px}
+.mod b{color:var(--navy);font-size:14px}
+.mod .small{line-height:1.35;font-size:12px}
+.mod .tag{margin-top:4px}
+.aiex{list-style:none;padding:10px 12px;margin:8px 0 12px;background:var(--bg);border-radius:12px;font-size:13.5px}
+.aiex li{display:flex;align-items:center;gap:8px;padding:3px 0}
+.aiconv{margin-top:12px}
+.bubble{padding:9px 12px;border-radius:14px;font-size:13.5px;max-width:88%;margin-bottom:6px}
+.bubble.me{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bubble.ai{background:var(--bg);color:var(--ink);border-bottom-left-radius:4px}
+.flagrow{border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}
+.flagrow code{font-size:11px;color:var(--muted)}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px}
 </style>
 </head>
@@ -349,7 +363,55 @@ nl:{
   btw_todo:["Doe de aangifte zo snel mogelijk via Mijn Belastingdienst Zakelijk, uiterlijk op de datum in de brief.", "Betaal het btw-bedrag dat uit je aangifte komt, met het betalingskenmerk van die aangifte.", "Twijfel je over je cijfers of mis je bonnen en facturen? Laat Sagor de aangifte doen."],
   btw_when:"Doe de aangifte uiterlijk {date}.",
   btw_if:"De Belastingdienst kan een boete opleggen omdat je te laat bent. Ook kan de Belastingdienst het btw-bedrag zelf schatten en een naheffingsaanslag sturen; die kan hoger zijn dan je echte bedrag.",
-  btw_dl:"Btw-aangifte indienen"
+  btw_dl:"Btw-aangifte indienen",
+  nav_modules:"Modules",
+  modTitle:"ExpoLife modules",
+  modSub:"Jouw persoonlijke omgeving",
+  concept:"Concept",
+  modWorks:"Werkt in demo",
+  consentOffShort:"Toestemming uit",
+  modConceptToast:"Deze module is nog een concept.",
+  aiHead:"Rust in je dagelijkse zaken",
+  aiSub:"Stel je vragen, krijg inzicht en vind sneller wat je nodig hebt.",
+  aiEx:["Documenten terugvinden", "Afspraken voorbereiden", "Deadlines onthouden"],
+  aiShow:"Bekijk voorbeeld",
+  aiQ:"Tot wanneer kan ik bezwaar maken tegen mijn WOZ-waarde?",
+  aiA:"Volgens de brief van de gemeente kan dat tot en met {date}. Zal ik dit in je agenda zetten? Uitleg, geen advies.",
+  aiDemo:"Voorbeeldgesprek. Er draait geen AI.",
+  aiPrivate:"Expo AI gebruikt alleen jouw privégegevens in deze omgeving.",
+  bizBtn:"Naar zakelijke omgeving",
+  bizToast:"Concept: je zakelijke omgeving (ExpoInvoice) is apart. Er gaat niets automatisch over.",
+  partnersTitle:"Partners",
+  partnersText:"Later misschien: aanbiedingen van bijvoorbeeld verzekeraars of banken. Partners krijgen nooit je gegevens; jij kiest zelf of je contact opneemt.",
+  sgConsent2:"Ik begrijp dat Sagor eerst een voorstel met prijs stuurt en pas begint als ik akkoord geef.",
+  doc_lease:"Huurcontract (voorbeeld)",
+  doc_payslip:"Loonstrook oktober (voorbeeld)",
+  docNoEx:"Eigen document – geen uitleg",
+  atwNote:"Valt de laatste dag in het weekend of op een feestdag? Dan schuift de termijn op naar de eerstvolgende werkdag (Algemene termijnenwet).",
+  mod_money:"Geld",
+  mod_money_d:"Grip op je inkomsten en uitgaven",
+  mod_family:"Gezin",
+  mod_family_d:"Alles rondom je gezin op één plek",
+  mod_housing:"Wonen",
+  mod_housing_d:"Je woning en woonomgeving",
+  mod_health:"Gezondheid",
+  mod_health_d:"Inzicht in je welzijn en vitaliteit",
+  mod_mobility:"Mobiliteit",
+  mod_mobility_d:"Vervoer, voertuigen en abonnementen",
+  mod_travel:"Reizen",
+  mod_travel_d:"Je reisplannen en boekingen",
+  mod_docs:"Documenten",
+  mod_docs_d:"Belangrijke documenten veilig en overzichtelijk",
+  mod_edu:"Opleiding",
+  mod_edu_d:"Je ontwikkeling en leerdoelen",
+  mod_ins:"Verzekeringen",
+  mod_ins_d:"Je polissen en dekkingen",
+  mod_wealth:"Vermogen",
+  mod_wealth_d:"Inzicht in je totale vermogen",
+  mod_pension:"Pensioen",
+  mod_pension_d:"Je pensioenvoorbereiding en scenario's",
+  mod_coach:"AI-coach",
+  mod_coach_d:"Persoonlijke ondersteuning in je dagelijkse leven"
 },
 en:{
   conceptLabel:"Concept • Demo data",
@@ -477,7 +539,55 @@ en:{
   btw_todo:["File the return as soon as possible via Mijn Belastingdienst Zakelijk, no later than the date in the letter.", "Pay the VAT amount that results from your return, using the payment reference for that return.", "Unsure about your figures, or missing receipts and invoices? Let Sagor file the return."],
   btw_when:"File the return no later than {date}.",
   btw_if:"The Tax Administration can impose a fine because you are late. It can also estimate the VAT amount itself and send an additional assessment (naheffingsaanslag), which may be higher than your actual amount.",
-  btw_dl:"Submit VAT return"
+  btw_dl:"Submit VAT return",
+  nav_modules:"Modules",
+  modTitle:"ExpoLife modules",
+  modSub:"Your personal environment",
+  concept:"Concept",
+  modWorks:"Works in demo",
+  consentOffShort:"Consent off",
+  modConceptToast:"This module is still a concept.",
+  aiHead:"Peace of mind in everyday matters",
+  aiSub:"Ask your questions, get insight and find what you need faster.",
+  aiEx:["Find documents", "Prepare appointments", "Remember deadlines"],
+  aiShow:"View example",
+  aiQ:"Until when can I object to my WOZ value?",
+  aiA:"According to the municipality's letter, you can do that until {date}. Shall I add it to your calendar? Explanation, not advice.",
+  aiDemo:"Example conversation. No AI is running.",
+  aiPrivate:"Expo AI only uses your private data in this environment.",
+  bizBtn:"To business environment",
+  bizToast:"Concept: your business environment (ExpoInvoice) is separate. Nothing moves across automatically.",
+  partnersTitle:"Partners",
+  partnersText:"Maybe later: offers from, for example, insurers or banks. Partners never receive your data; you decide whether to get in touch.",
+  sgConsent2:"I understand that Sagor first sends a proposal with a price and only starts once I agree.",
+  doc_lease:"Rental contract (sample)",
+  doc_payslip:"Payslip October (sample)",
+  docNoEx:"Own document – no explanation",
+  atwNote:"Does the last day fall on a weekend or public holiday? Then the deadline moves to the next working day (Algemene termijnenwet).",
+  mod_money:"Money",
+  mod_money_d:"Get a grip on your income and spending",
+  mod_family:"Family",
+  mod_family_d:"Everything about your family in one place",
+  mod_housing:"Housing",
+  mod_housing_d:"Your home and neighbourhood",
+  mod_health:"Health",
+  mod_health_d:"Insight into your wellbeing and vitality",
+  mod_mobility:"Mobility",
+  mod_mobility_d:"Transport, vehicles and subscriptions",
+  mod_travel:"Travel",
+  mod_travel_d:"Your travel plans and bookings",
+  mod_docs:"Documents",
+  mod_docs_d:"Important documents, safe and organised",
+  mod_edu:"Education",
+  mod_edu_d:"Your development and learning goals",
+  mod_ins:"Insurance",
+  mod_ins_d:"Your policies and cover",
+  mod_wealth:"Wealth",
+  mod_wealth_d:"Insight into your total assets",
+  mod_pension:"Pension",
+  mod_pension_d:"Your pension planning and scenarios",
+  mod_coach:"AI coach",
+  mod_coach_d:"Personal support in your daily life"
 },
 sq:{
   conceptLabel:"Koncept • Të dhëna demo",
@@ -605,7 +715,55 @@ sq:{
   btw_todo:["Bëje deklaratën sa më shpejt përmes Mijn Belastingdienst Zakelijk, më së voni në datën e shënuar në letër.", "Paguaj shumën e TVSH-së që del nga deklarata, me numrin e pagesës të asaj deklarate.", "Nuk je i/e sigurt për shifrat ose të mungojnë fatura? Le ta bëjë Sagor deklaratën."],
   btw_when:"Bëje deklaratën më së voni më {date}.",
   btw_if:"Belastingdienst mund të vendosë një gjobë sepse je vonë. Gjithashtu Belastingdienst mund ta vlerësojë vetë shumën e TVSH-së dhe të dërgojë një vlerësim shtesë (naheffingsaanslag), i cili mund të jetë më i lartë se shuma jote e vërtetë.",
-  btw_dl:"Dorëzimi i deklaratës së TVSH-së"
+  btw_dl:"Dorëzimi i deklaratës së TVSH-së",
+  nav_modules:"Modulet",
+  modTitle:"Modulet e ExpoLife",
+  modSub:"Mjedisi yt personal",
+  concept:"Koncept",
+  modWorks:"Funksionon në demo",
+  consentOffShort:"Pëlqimi i çaktivizuar",
+  modConceptToast:"Ky modul është ende koncept.",
+  aiHead:"Qetësi në punët e përditshme",
+  aiSub:"Bëj pyetjet e tua, merr pasqyrë dhe gjej më shpejt atë që të duhet.",
+  aiEx:["Gjej dokumentet", "Përgatit takimet", "Mbaj mend afatet"],
+  aiShow:"Shiko shembullin",
+  aiQ:"Deri kur mund të bëj kundërshtim kundër vlerës WOZ?",
+  aiA:"Sipas letrës së komunës, mund ta bësh deri më {date}. Ta vendos në kalendarin tënd? Shpjegim, jo këshillë.",
+  aiDemo:"Bisedë shembull. Nuk punon asnjë AI.",
+  aiPrivate:"Expo AI përdor vetëm të dhënat e tua private në këtë mjedis.",
+  bizBtn:"Te mjedisi i biznesit",
+  bizToast:"Koncept: mjedisi yt i biznesit (ExpoInvoice) është i ndarë. Asgjë nuk kalon automatikisht.",
+  partnersTitle:"Partnerët",
+  partnersText:"Ndoshta më vonë: oferta nga, për shembull, siguruesit ose bankat. Partnerët nuk i marrin kurrë të dhënat e tua; ti vendos vetë nëse i kontakton.",
+  sgConsent2:"E kuptoj që Sagor së pari dërgon një ofertë me çmim dhe fillon vetëm kur unë të jap miratimin.",
+  doc_lease:"Kontrata e qirasë (shembull)",
+  doc_payslip:"Fletëpagesa e tetorit (shembull)",
+  docNoEx:"Dokument personal – pa shpjegim",
+  atwNote:"A bie dita e fundit në fundjavë ose në një festë zyrtare? Atëherë afati shtyhet në ditën e parë të punës (Algemene termijnenwet).",
+  mod_money:"Paratë",
+  mod_money_d:"Kontroll mbi të ardhurat dhe shpenzimet",
+  mod_family:"Familja",
+  mod_family_d:"Gjithçka për familjen tënde në një vend",
+  mod_housing:"Banimi",
+  mod_housing_d:"Banesa dhe lagjja jote",
+  mod_health:"Shëndeti",
+  mod_health_d:"Pasqyrë e mirëqenies dhe vitalitetit tënd",
+  mod_mobility:"Transporti",
+  mod_mobility_d:"Udhëtimi, automjetet dhe abonimet",
+  mod_travel:"Udhëtimet",
+  mod_travel_d:"Planet e udhëtimit dhe rezervimet",
+  mod_docs:"Dokumentet",
+  mod_docs_d:"Dokumentet e rëndësishme, të sigurta dhe të rregullta",
+  mod_edu:"Arsimi",
+  mod_edu_d:"Zhvillimi yt dhe qëllimet e mësimit",
+  mod_ins:"Sigurimet",
+  mod_ins_d:"Policat dhe mbulimet e tua",
+  mod_wealth:"Pasuria",
+  mod_wealth_d:"Pasqyrë e pasurisë tënde totale",
+  mod_pension:"Pensioni",
+  mod_pension_d:"Përgatitja për pension dhe skenarët",
+  mod_coach:"Trajner AI",
+  mod_coach_d:"Mbështetje personale në jetën e përditshme"
 },
 mk:{
   conceptLabel:"Концепт • Демо податоци",
@@ -733,15 +891,63 @@ mk:{
   btw_todo:["Поднеси ја пријавата што побрзо преку Mijn Belastingdienst Zakelijk, најдоцна до датумот во писмото.", "Плати го износот на ДДВ што произлегува од пријавата, со бројот за плаќање на таа пријава.", "Не си сигурен/на за бројките или ти недостасуваат сметки и фактури? Нека Sagor ја направи пријавата."],
   btw_when:"Поднеси ја пријавата најдоцна до {date}.",
   btw_if:"Belastingdienst може да ти изрече казна затоа што доцниш. Исто така, Belastingdienst може сам да го процени износот на ДДВ и да ти испрати дополнително решение (naheffingsaanslag), кое може да биде повисоко од твојот вистински износ.",
-  btw_dl:"Поднесување пријава за ДДВ"
+  btw_dl:"Поднесување пријава за ДДВ",
+  nav_modules:"Модули",
+  modTitle:"ExpoLife модули",
+  modSub:"Твојата лична околина",
+  concept:"Концепт",
+  modWorks:"Работи во демото",
+  consentOffShort:"Согласноста е исклучена",
+  modConceptToast:"Овој модул сè уште е концепт.",
+  aiHead:"Мир во секојдневните работи",
+  aiSub:"Постави ги твоите прашања, добиј увид и најди побрзо што ти треба.",
+  aiEx:["Пронаоѓање документи", "Подготовка за средби", "Памтење рокови"],
+  aiShow:"Види пример",
+  aiQ:"До кога можам да поднесам приговор против WOZ-вредноста?",
+  aiA:"Според писмото од општината, тоа можеш да го направиш до {date}. Да го ставам во твојот календар? Објаснување, не совет.",
+  aiDemo:"Пример разговор. Не работи вештачка интелигенција.",
+  aiPrivate:"Expo AI ги користи само твоите приватни податоци во оваа околина.",
+  bizBtn:"Кон деловната околина",
+  bizToast:"Концепт: твојата деловна околина (ExpoInvoice) е одвоена. Ништо не преминува автоматски.",
+  partnersTitle:"Партнери",
+  partnersText:"Можеби подоцна: понуди од, на пример, осигурители или банки. Партнерите никогаш не ги добиваат твоите податоци; ти одлучуваш дали ќе ги контактираш.",
+  sgConsent2:"Разбирам дека Sagor прво испраќа понуда со цена и започнува дури кога ќе се согласам.",
+  doc_lease:"Договор за кирија (пример)",
+  doc_payslip:"Платен лист за октомври (пример)",
+  docNoEx:"Сопствен документ – без објаснување",
+  atwNote:"Дали последниот ден паѓа за викенд или на државен празник? Тогаш рокот се поместува на првиот работен ден (Algemene termijnenwet).",
+  mod_money:"Пари",
+  mod_money_d:"Контрола врз приходите и трошоците",
+  mod_family:"Семејство",
+  mod_family_d:"Сè за твоето семејство на едно место",
+  mod_housing:"Домување",
+  mod_housing_d:"Твојот дом и соседство",
+  mod_health:"Здравје",
+  mod_health_d:"Увид во твојата благосостојба и виталност",
+  mod_mobility:"Превоз",
+  mod_mobility_d:"Превоз, возила и претплати",
+  mod_travel:"Патувања",
+  mod_travel_d:"Твоите планови за патување и резервации",
+  mod_docs:"Документи",
+  mod_docs_d:"Важни документи, безбедни и прегледни",
+  mod_edu:"Образование",
+  mod_edu_d:"Твојот развој и цели за учење",
+  mod_ins:"Осигурувања",
+  mod_ins_d:"Твоите полиси и покритија",
+  mod_wealth:"Средства",
+  mod_wealth_d:"Увид во твоите вкупни средства",
+  mod_pension:"Пензија",
+  mod_pension_d:"Подготовка за пензија и сценарија",
+  mod_coach:"AI-тренер",
+  mod_coach_d:"Лична поддршка во секојдневниот живот"
 }
 };
 
 /* Zinnen waarover ik twijfel (graag laten controleren door een moedertaalspreker,
    bij voorkeur iemand met kennis van Nederlandse belastingtermen). */
 const FLAGS = {
-  sq:["welcomeSub","prof_employee","prof_zzp","dom_mobility","consSub","vab_title","vab_if","toe_title","toe_todo","toe_if","woz_what","woz_if","sgConsent","shareConsent","f_family","privateRule","log","cjib_todo","cjib_if","btw_what","btw_if","shareExpoInvoice"],
-  mk:["welcomeSub","prof_employee","prof_zzp","dom_mobility","vab_title","vab_if","toe_title","toe_what","toe_if","woz_what","woz_if","sgConsent","pwFine","shareConsent","log","cjib_what","cjib_todo","cjib_if","btw_if","bizNote"],
+  sq:["welcomeSub","prof_employee","prof_zzp","dom_mobility","consSub","vab_title","vab_if","toe_title","toe_todo","toe_if","woz_what","woz_if","sgConsent","shareConsent","f_family","privateRule","log","cjib_todo","cjib_if","btw_what","btw_if","shareExpoInvoice","aiHead","mod_edu_d","partnersText","sgConsent2","atwNote","mod_coach"],
+  mk:["welcomeSub","prof_employee","prof_zzp","dom_mobility","vab_title","vab_if","toe_title","toe_what","toe_if","woz_what","woz_if","sgConsent","pwFine","shareConsent","log","cjib_what","cjib_todo","cjib_if","btw_if","bizNote","aiHead","mod_wealth","partnersText","sgConsent2","atwNote","doc_payslip"],
   nl:[], en:["toe_short"]
 };
 
@@ -756,16 +962,19 @@ const LETTERS = {
        sources:[
         {name:"Dienst Toeslagen – Toeslag terugbetalen (zoek op ‘terugbetalen’)", url:"https://www.belastingdienst.nl/"},
         {name:"Algemene wet inkomensafhankelijke regelingen (Awir)", url:"https://wetten.overheid.nl/BWBR0018472/"},
-        {name:"Algemene wet bestuursrecht, art. 6:7 (bezwaartermijn 6 weken)", url:"https://wetten.overheid.nl/BWBR0005537/"}]},
+        {name:"Algemene wet bestuursrecht, art. 6:7 (bezwaartermijn 6 weken)", url:"https://wetten.overheid.nl/BWBR0005537/"},
+        {name:"Algemene termijnenwet (termijn eindigt op weekend/feestdag)", url:"https://wetten.overheid.nl/zoeken?keyword=Algemene%20termijnenwet"}]},
   woz:{dom:"housing", sender:"Gemeente Den Haag", ago:6, amount:1046, woz:312000, icon:"house", color:"ic-orange",
        sources:[
         {name:"Wet waardering onroerende zaken (Wet WOZ)", url:"https://wetten.overheid.nl/BWBR0007119/"},
         {name:"Overheid.nl – WOZ-waarde en bezwaar", url:"https://www.overheid.nl/"},
-        {name:"Algemene wet bestuursrecht, art. 6:7 (bezwaartermijn 6 weken)", url:"https://wetten.overheid.nl/BWBR0005537/"}]},
+        {name:"Algemene wet bestuursrecht, art. 6:7 (bezwaartermijn 6 weken)", url:"https://wetten.overheid.nl/BWBR0005537/"},
+        {name:"Algemene termijnenwet (termijn eindigt op weekend/feestdag)", url:"https://wetten.overheid.nl/zoeken?keyword=Algemene%20termijnenwet"}]},
   cjib:{dom:"mobility", sender:"CJIB", ago:5, amount:123, icon:"car", color:"ic-violet",
        sources:[
         {name:"CJIB – Verkeersboete betalen of beroep instellen", url:"https://www.cjib.nl/"},
-        {name:"Wet administratiefrechtelijke handhaving verkeersvoorschriften (Wahv)", url:"https://wetten.overheid.nl/zoeken?keyword=Wahv"}]},
+        {name:"Wet administratiefrechtelijke handhaving verkeersvoorschriften (Wahv)", url:"https://wetten.overheid.nl/zoeken?keyword=Wahv"},
+        {name:"Algemene termijnenwet (termijn eindigt op weekend/feestdag)", url:"https://wetten.overheid.nl/zoeken?keyword=Algemene%20termijnenwet"}]},
   btw:{dom:"work", sender:"Belastingdienst", ago:3, amount:null, icon:"chart", color:"ic-green", biz:true,
        sources:[
         {name:"Belastingdienst – Btw-aangifte doen en betalen (zoek op ‘aangifte omzetbelasting’)", url:"https://www.belastingdienst.nl/"},
@@ -783,6 +992,11 @@ const ORIG = {
   btw:"BELASTINGDIENST\nHerinnering aangifte omzetbelasting\nOmzetbelastingnummer: NL000000000B01 (demo)\nDagtekening: {ld}\n\nGeachte heer/mevrouw,\n\nWij hebben uw aangifte omzetbelasting over het vorige tijdvak nog niet ontvangen. Wij verzoeken u de aangifte alsnog uiterlijk {date} te doen en het verschuldigde bedrag te betalen.\n\nDoet u geen aangifte, dan kunnen wij een verzuimboete opleggen en de verschuldigde belasting vaststellen met een naheffingsaanslag.\n\n— Voorbeeldbrief, geen echt document —",
   woz:"GEMEENTE DEN HAAG\nAanslag gemeentelijke belastingen {y} en WOZ-beschikking\nAanslagnummer: 0000000000 (demo)\nDagtekening: {ld}\n\nVastgestelde WOZ-waarde: {woz} (waardepeildatum 1 januari {yp})\nTotaal te betalen: {amount}\n\nBent u het niet eens met de WOZ-waarde of de aanslag? Dan kunt u binnen 6 weken na de dagtekening bezwaar maken.\n\n— Voorbeeldbrief, geen echt document —"
 };
+/* Eigen documenten (voorbeeld): staan in de kluis, zonder uitleg */
+const SAMPLES = {lease:{icon:"house", color:"ic-orange"}, payslip:{icon:"brief", color:"ic-violet"}};
+function meta(id){ return LETTERS[id] || SAMPLES[id]; }
+function docTitle(id){ return LETTERS[id] ? t(id+"_title", lp(id)) : t("doc_"+id); }
+function docSub(id){ return LETTERS[id] ? esc(LETTERS[id].sender) : t("docNoEx"); }
 const PLANS = [
   {id:"basic", price:4.99},
   {id:"plus", price:9.99, popular:true},
@@ -829,6 +1043,7 @@ const P = {
   send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
   sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
   bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/>'
 };
 function ic(name, size){ size=size||20; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[name]+'</svg>'; }
@@ -837,10 +1052,11 @@ const LOGO = '<svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"
 /* ---------- State ---------- */
 const KEY = "expolife-demo-v1";
 function fresh(){ return {lang:"nl", step:"lang", profile:[], consent:{money:true,housing:true,family:true,work:true,mobility:true,health:false},
-  explained:[], plan:null, agenda:[], vault:[], requests:[], review:false, screen:"home", arg:null}; }
+  explained:[], plan:null, agenda:[],
+  vault:[{id:"lease", shared:[], log:[{t:"saved", d:iso(addDays(today(),-60))}]}, {id:"payslip", shared:[], log:[{t:"saved", d:iso(addDays(today(),-25))}]}], requests:[], review:false, screen:"home", arg:null}; }
 let S = fresh();
 try{ const raw = localStorage.getItem(KEY); if(raw){ S = Object.assign(fresh(), JSON.parse(raw)); } }catch(e){}
-let UI = {sheet:null, form:{ok:false,note:""}, toast:null, readTimer:null};
+let UI = {sheet:null, form:{ok:false,ok2:false,note:""}, toast:null, readTimer:null};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 /* ---------- Helpers ---------- */
@@ -881,15 +1097,30 @@ function numLocale(){ return MONTHS[S.lang] ? "de-DE" : locale(); }
 function money(n){ try{ return new Intl.NumberFormat(numLocale(), {style:"currency", currency:"EUR"}).format(n); }catch(e){ return "€ "+n.toFixed(2); } }
 function money0(n){ try{ return new Intl.NumberFormat(numLocale(), {style:"currency", currency:"EUR", maximumFractionDigits:0}).format(n); }catch(e){ return "€ "+n; } }
 function letterDate(id){ return addDays(today(), -LETTERS[id].ago); }
-function deadline(id){
+/* Algemene termijnenwet: eindigt een wettelijke termijn op za/zo of een algemeen erkende feestdag,
+   dan loopt hij door tot en met de eerstvolgende werkdag. Goede Vrijdag zit er bewust niet in (te controleren). */
+function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+  h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return new Date(y, mo-1, da); }
+function isHoliday(d){
+  const y=d.getFullYear(), k=iso(d), e=easter(y);
+  let kd = new Date(y,3,27); if(kd.getDay()===0) kd = new Date(y,3,26); /* Koningsdag */
+  const list=[new Date(y,0,1), addDays(e,1), addDays(e,39), addDays(e,50), kd, new Date(y,4,5), new Date(y,11,25), new Date(y,11,26)].map(iso);
+  return list.indexOf(k)>=0;
+}
+function atw(d){ let x = new Date(d); while(x.getDay()===0 || x.getDay()===6 || isHoliday(x)) x = addDays(x,1); return x; }
+function rawDeadline(id){
   const ld = letterDate(id);
   if(id==="vab"){ return new Date(ld.getFullYear(), ld.getMonth()+2, 0); } /* laatste dag van de volgende maand */
   if(id==="cjib") return addDays(ld, 56); /* vervaldatum: 8 weken na dagtekening */
   if(id==="btw") return addDays(ld, 14);  /* demo: datum zoals in de herinnering */
   return addDays(ld, 42); /* 6 weken na dagtekening */
 }
+const ATW_IDS = ["toe","woz"]; /* bezwaartermijnen: wettelijke termijn */
+function deadline(id){ const d = rawDeadline(id); return ATW_IDS.indexOf(id)>=0 ? atw(d) : d; }
+function shifted(id){ return iso(deadline(id))!==iso(rawDeadline(id)) || (id==="cjib" && iso(atw(addDays(letterDate(id),42)))!==iso(addDays(letterDate(id),42))); }
 function lp(id){ const ld = letterDate(id), y = ld.getFullYear();
-  return {amount:LETTERS[id].amount==null ? tt("amountNA") : money(LETTERS[id].amount), date:fmtDate(deadline(id)), date2:fmtDate(addDays(ld, 42)), woz:money0(LETTERS[id].woz||0),
+  return {amount:LETTERS[id].amount==null ? tt("amountNA") : money(LETTERS[id].amount), date:fmtDate(deadline(id)), date2:fmtDate(atw(addDays(ld, 42))), woz:money0(LETTERS[id].woz||0),
           y:y, y2:y-2, yy:String(y).slice(2), yp:y-1, ld:fmtDate(ld)}; }
 function daysTo(d){ return Math.round((d - today())/86400000); }
 function planName(id){ return tt("plan_"+id); }
@@ -921,7 +1152,7 @@ function renderTop(){
     '</div><span class="pill">'+esc(tt("conceptLabel"))+'</span>';
   const n = (FLAGS[S.lang]||[]).length;
   document.getElementById("reviewbar").innerHTML = S.review ?
-    '<div class="reviewbar">⚑ Vertaalcontrole aan – '+(n ? n+' sleutel(s) in '+S.lang.toUpperCase()+' gemarkeerd. Geel = graag laten nakijken.' : 'geen twijfelzinnen in deze taal.')+'</div>' : "";
+    '<div class="reviewbar">⚑ Vertaalcontrole aan – '+(n ? n+' sleutel(s) in '+S.lang.toUpperCase()+' gemarkeerd. Geel = graag laten nakijken. <button type="button" class="linkbtn" style="color:#5A4600;text-decoration:underline" data-act="flags">Lijst</button>' : 'geen twijfelzinnen in deze taal.')+'</div>' : "";
 }
 
 /* ---------- Render: schermen ---------- */
@@ -959,7 +1190,7 @@ function vHome(){
     '<button type="button" class="scanhero" data-act="nav" data-v="scan"><span class="ic">'+ic("scan",26)+'</span><span><b>'+t("scanCta")+'</b><span>'+t("scanCtaSub")+'</span></span></button>'+
     '<div class="statusrow">'+status+'<span class="muted small">'+ic("lock",14)+' '+t("private")+'</span></div>'+
     '<h2>'+t("upcoming")+'</h2>'+(ag.length ? '<div class="stack">'+ag.map(deadlineRow).join("")+'</div>' : '<div class="empty">'+t("noDeadlines")+'</div>')+
-    (S.vault.length ? '<h2>'+t("recentDocs")+'</h2><div class="stack">'+S.vault.slice(-2).reverse().map(v=>'<button type="button" class="letterpick" data-act="open" data-v="'+v.id+'"><span class="ic '+LETTERS[v.id].color+'">'+ic(LETTERS[v.id].icon)+'</span><span class="tx"><b>'+t(v.id+"_title",lp(v.id))+'</b><span>'+esc(LETTERS[v.id].sender)+'</span></span><span class="tag '+(v.shared.length?"shared":"priv")+'">'+(v.shared.length?t("sharedWith",{who:esc(v.shared.map(whoName).join(", "))}):t("private"))+'</span></button>').join("")+'</div>' : '')+
+    (S.vault.some(v=>LETTERS[v.id]) ? '<h2>'+t("recentDocs")+'</h2><div class="stack">'+S.vault.filter(v=>LETTERS[v.id]).slice(-2).reverse().map(v=>'<button type="button" class="letterpick" data-act="open" data-v="'+v.id+'"><span class="ic '+LETTERS[v.id].color+'">'+ic(LETTERS[v.id].icon)+'</span><span class="tx"><b>'+t(v.id+"_title",lp(v.id))+'</b><span>'+esc(LETTERS[v.id].sender)+'</span></span><span class="tag '+(v.shared.length?"shared":"priv")+'">'+(v.shared.length?t("sharedWith",{who:esc(v.shared.map(whoName).join(", "))}):t("private"))+'</span></button>').join("")+'</div>' : '')+
     '<h2 class="sr">Sagor</h2><div class="sagorcard" style="margin-top:18px">'+ic("brief",22)+'<span>'+t("sagorBanner")+(S.profile.indexOf("zzp")>=0?' <span class="tag you">'+t("forYou")+'</span>':'')+'</span></div>'+
     '<p class="foot">ExpoLife • Tula Group • '+esc(tt("conceptLabel"))+'</p>';
 }
@@ -989,10 +1220,11 @@ function vExplain(id){
     '<div class="card"><div class="lhead"><span class="ic '+L.color+'">'+ic(L.icon,22)+'</span><div><h1 style="font-size:19px;margin:0">'+t(id+"_title",p)+'</h1><span class="small muted">'+t("from")+': '+esc(L.sender)+'</span></div></div>'+
     '<div class="facts"><div class="fact"><span>'+t("amount")+'</span><b>'+esc(p.amount)+'</b></div><div class="fact"><span>'+t("letterDate")+'</span><b>'+esc(fmtDate(letterDate(id),{day:"numeric",month:"short",year:"numeric"}))+'</b></div></div></div>'+
     '<div class="stack" style="margin-top:12px">'+
+      '<div class="disclaimer">'+t("disclaimer")+'</div>'+
       (L.biz ? '<div class="note warn">'+ic("shield",18)+'<span>'+t("bizNote")+'</span></div>' : '')+
       '<div class="card"><div class="sec-h"><span class="n">1</span><h3>'+t("exWhat")+'</h3></div><p style="margin:0">'+t(id+"_what",p)+'</p></div>'+
       '<div class="card"><div class="sec-h"><span class="n">2</span><h3>'+t("exTodo")+'</h3></div><ol class="todo">'+todo+'</ol></div>'+
-      '<div class="deadline"><div class="sec-h"><span class="n" style="background:#fff;color:var(--orange)">3</span><h3>'+t("exWhen")+'</h3></div><b>'+t(id+"_when",p)+'</b></div>'+
+      '<div class="deadline"><div class="sec-h"><span class="n" style="background:#fff;color:var(--orange)">3</span><h3>'+t("exWhen")+'</h3></div><b>'+t(id+"_when",p)+'</b>'+(shifted(id)?'<p class="small" style="margin:6px 0 0">'+t("atwNote")+'</p>':'')+'</div>'+
       '<div class="ifnothing"><div class="sec-h"><span class="n" style="background:#fff;color:var(--red)">4</span><h3>'+t("exIfNothing")+'</h3></div><p style="margin:0">'+t(id+"_if",p)+'</p></div>'+
       '<div class="card src"><h3>'+t("exSources")+'</h3><p class="small muted" style="margin-bottom:6px">'+t("sourcesNote")+'</p><ul>'+L.sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer" lang="nl">'+esc(s.name)+'</a></li>').join("")+'</ul></div>'+
       '<div class="disclaimer">'+t("disclaimer")+'<br><span class="muted">'+ic("sparkle",13)+' '+t("aiNote")+'</span></div>'+
@@ -1024,8 +1256,9 @@ function vSagor(id){
     '<div><div class="k">'+t("sgWhy")+'</div><div class="small">'+t("sgWhyText")+'</div></div></div>'+
     '<div style="margin-top:12px"><label for="sgnote" class="small" style="font-weight:600">'+t("sgNote")+'</label><textarea id="sgnote" data-inp="note" placeholder="'+esc(tt("sgNotePh"))+'">'+esc(UI.form.note)+'</textarea></div>'+
     '<label class="check" style="margin-top:12px"><input type="checkbox" id="sgok" data-chg="sgok"'+(UI.form.ok?" checked":"")+'><span>'+t("sgConsent")+'</span></label>'+
+    '<label class="check" style="margin-top:8px"><input type="checkbox" id="sgok2" data-chg="sgok2"'+(UI.form.ok2?" checked":"")+'><span>'+t("sgConsent2")+'</span></label>'+
     (S.plan!=="plus" && S.plan!=="family" ? '<div class="note" style="margin-top:12px">'+ic("info",18)+'<span>'+t("sgPlus")+'</span></div>' : '')+
-    '<div class="actions"><button type="button" class="btn sagor" id="sgsend" data-act="sgsend" data-v="'+id+'"'+(UI.form.ok?"":" disabled")+'>'+ic("send",18)+t("sgSend")+'</button><button type="button" class="btn ghost" data-act="open" data-v="'+id+'">'+t("cancel")+'</button></div>';
+    '<div class="actions"><button type="button" class="btn sagor" id="sgsend" data-act="sgsend" data-v="'+id+'"'+(UI.form.ok&&UI.form.ok2?"":" disabled")+'>'+ic("send",18)+t("sgSend")+'</button><button type="button" class="btn ghost" data-act="open" data-v="'+id+'">'+t("cancel")+'</button></div>';
 }
 function vSagorDone(id){
   return '<div class="reading" style="padding:40px 10px"><div style="width:56px;height:56px;border-radius:50%;background:var(--green-s);color:var(--green);display:grid;place-items:center;margin:0 auto 14px">'+ic("check",28)+'</div><h1>'+t("sgSent")+'</h1><p class="muted">'+t("sgSentText")+'</p></div>'+
@@ -1043,10 +1276,10 @@ function vPaywall(id){
 }
 function vVault(){
   return '<h1>'+t("vtTitle")+'</h1><p class="muted">'+t("vtSub")+'</p>'+
-    (S.vault.length ? '<div class="stack">'+S.vault.slice().reverse().map(v=>{ const L = LETTERS[v.id];
+    (S.vault.length ? '<div class="stack">'+S.vault.slice().reverse().map(v=>{ const L = meta(v.id);
       const tags = v.shared.length ? v.shared.map(w=>'<span class="tag shared">'+t("sharedWith",{who:esc(whoName(w))})+'</span>').join(" ") : '<span class="tag priv">'+ic("lock",11)+' '+t("private")+'</span>';
-      return '<div class="vitem"><div class="row"><span class="ic '+L.color+'">'+ic(L.icon)+'</span><div class="tx"><b style="color:var(--navy);font-size:14px">'+t(v.id+"_title",lp(v.id))+'</b><br><span class="small muted">'+esc(L.sender)+'</span><div style="margin-top:6px">'+tags+'</div></div></div>'+
-        '<div class="btns"><button type="button" class="btn sec" data-act="open" data-v="'+v.id+'">'+t("openEx")+'</button>'+
+      return '<div class="vitem"><div class="row"><span class="ic '+L.color+'">'+ic(L.icon)+'</span><div class="tx"><b style="color:var(--navy);font-size:14px">'+docTitle(v.id)+'</b><br><span class="small muted">'+docSub(v.id)+'</span><div style="margin-top:6px">'+tags+'</div></div></div>'+
+        '<div class="btns">'+(LETTERS[v.id] ? '<button type="button" class="btn sec" data-act="open" data-v="'+v.id+'">'+t("openEx")+'</button>' : '')+
         '<button type="button" class="btn sec" data-act="share" data-v="'+v.id+'">'+ic("share",16)+t("share")+'</button>'+
         (v.shared.length ? '<button type="button" class="btn sec" data-act="unshare" data-v="'+v.id+'">'+t("stopShare")+'</button>' : '')+'</div>'+
         '<ul class="log" aria-label="'+esc(tt("log"))+'"><li><b>'+t("log")+'</b></li>'+v.log.map(e=>'<li>'+logLine(e)+'</li>').join("")+'</ul></div>'; }).join("")+'</div>'
@@ -1061,8 +1294,32 @@ function logLine(e){
   if(e.t==="request") return t("logRequest",{date:d});
   return "";
 }
+const MODULES = [
+  {id:"money", icon:"coins", color:"ic-green", dom:"money"}, {id:"family", icon:"people", color:"ic-red", dom:"family"},
+  {id:"housing", icon:"house", color:"ic-blue", dom:"housing"}, {id:"health", icon:"heart", color:"ic-green", dom:"health"},
+  {id:"mobility", icon:"car", color:"ic-violet", dom:"mobility"}, {id:"travel", icon:"send", color:"ic-blue"},
+  {id:"docs", icon:"doc", color:"ic-orange", works:true}, {id:"edu", icon:"brief", color:"ic-violet"},
+  {id:"ins", icon:"shield", color:"ic-red"}, {id:"wealth", icon:"chart", color:"ic-green"},
+  {id:"pension", icon:"cal", color:"ic-violet"}, {id:"coach", icon:"sparkle", color:"ic-blue"}
+];
+function vModules(){
+  const conv = UI.aiOpen ? '<div class="aiconv"><div class="bubble me">'+t("aiQ")+'</div><div class="bubble ai">'+t("aiA",{date:esc(fmtDate(deadline("woz")))})+'</div><p class="small muted" style="margin:6px 0 0">'+t("aiDemo")+'</p></div>' : '';
+  return '<h1>'+t("modTitle")+'</h1><p class="muted">'+t("modSub")+'</p>'+
+    '<div class="modgrid">'+MODULES.map(m=>{ const off = m.dom && !S.consent[m.dom];
+      const badge = m.works ? '<span class="tag priv">'+t("modWorks")+'</span>' : off ? '<span class="tag lock">'+t("consentOffShort")+'</span>' : '<span class="tag shared">'+t("concept")+'</span>';
+      return '<button type="button" class="mod" data-act="mod" data-v="'+m.id+'"><span class="ic '+m.color+'">'+ic(m.icon)+'</span><b>'+t("mod_"+m.id)+'</b><span class="small muted">'+t("mod_"+m.id+"_d")+'</span>'+badge+'</button>'; }).join("")+'</div>'+
+    '<div class="card aicard" style="margin-top:16px"><div style="display:flex;align-items:center;gap:8px;color:var(--blue)">'+ic("sparkle",22)+'<h3 style="font-size:18px;margin:0">Expo AI</h3> <span class="tag shared">'+t("concept")+'</span></div>'+
+      '<p style="font-weight:700;color:var(--navy);margin:8px 0 4px">'+t("aiHead")+'</p><p class="small muted">'+t("aiSub")+'</p>'+
+      '<ul class="aiex">'+tl("aiEx").map((x,i)=>'<li>'+ic(["doc","cal","check"][i],16)+' '+x+'</li>').join("")+'</ul>'+
+      '<button type="button" class="btn" data-act="aiShow">'+ic("send",18)+t("aiShow")+'</button>'+conv+
+      '<div class="note" style="margin-top:10px">'+ic("info",18)+'<span>'+t("aiPrivate")+'</span></div></div>'+
+    '<div class="card" style="margin-top:12px"><h3>'+t("partnersTitle")+' <span class="tag shared">'+t("concept")+'</span></h3><p class="small" style="margin:0">'+t("partnersText")+'</p></div>'+
+    '<div class="actions"><button type="button" class="btn sec" data-act="nav" data-v="privacy">'+ic("shield",18)+t("pvTitle")+'</button>'+
+    '<button type="button" class="btn sec" data-act="biz">'+ic("brief",18)+t("bizBtn")+'</button></div>'+
+    '<div class="note ok" style="margin-top:12px">'+ic("lock",18)+'<span>'+t("privateRule")+'</span></div>';
+}
 function vPrivacy(){
-  return '<h1>'+t("pvTitle")+'</h1><div class="note" style="margin:8px 0 4px">'+ic("shield",18)+'<span>'+t("privateRule")+'</span></div>'+
+  return '<button type="button" class="back" data-act="nav" data-v="modules">'+ic("left",16)+t("back")+'</button><h1>'+t("pvTitle")+'</h1><div class="note" style="margin:8px 0 4px">'+ic("shield",18)+'<span>'+t("privateRule")+'</span></div>'+
     '<h2>'+t("consentLabel")+'</h2><div class="stack">'+domainRows()+'</div>'+
     '<h2>'+t("profileLabel")+'</h2><div class="stack">'+PROFILES.map(p=>{ const on = S.profile.indexOf(p.id)>=0;
       return '<button type="button" class="choice" data-act="prof" data-v="'+p.id+'" aria-pressed="'+on+'"><span class="ic '+p.color+'">'+ic(p.icon)+'</span><span class="tx"><b>'+t("prof_"+p.id)+'</b></span><span class="tick">'+(on?ic("check",14):"")+'</span></button>'; }).join("")+'</div>'+
@@ -1072,7 +1329,7 @@ function vPrivacy(){
 }
 
 /* ---------- Render: alles ---------- */
-const NAV = [["home","home"],["scan","scan"],["agenda","cal"],["vault","lock"],["privacy","shield"]];
+const NAV = [["home","home"],["scan","scan"],["agenda","cal"],["vault","lock"],["modules","grid"]];
 function render(){
   renderTop();
   const main = document.getElementById("main"), nav = document.getElementById("nav");
@@ -1093,13 +1350,14 @@ function render(){
       case "paywall": html = vPaywall(a); break;
       case "vault": html = vVault(); break;
       case "privacy": html = vPrivacy(); break;
+      case "modules": html = vModules(); break;
       default: html = vHome();
     }
   }
   main.innerHTML = html;
   if(S.step==="app"){
     nav.hidden = false;
-    const cur = {scan:"scan",blocked:"scan",reading:"scan",paywall:"scan",explain:"home",sagor:"home",sagorDone:"home",agenda:"agenda",vault:"vault",privacy:"privacy"}[S.screen]||"home";
+    const cur = {scan:"scan",blocked:"scan",reading:"scan",paywall:"scan",explain:"home",sagor:"home",sagorDone:"home",agenda:"agenda",vault:"vault",privacy:"modules",modules:"modules"}[S.screen]||"home";
     nav.innerHTML = NAV.map(n=>'<button type="button" data-act="nav" data-v="'+n[0]+'"'+(cur===n[0]?' aria-current="page"':'')+'>'+ic(n[1],22)+'<span>'+esc(tt("nav_"+n[0]))+'</span></button>').join("");
   } else { nav.hidden = true; nav.innerHTML = ""; }
   if(S.step==="app" && S.screen==="reading"){
@@ -1115,11 +1373,19 @@ function renderLayer(){
   if(UI.sheet && UI.sheet.type==="share"){
     const id = UI.sheet.doc, w = UI.sheet.who;
     h += '<div class="overlay" data-act="closeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" data-stop="1"><div class="grab"></div>'+
-      '<h1 id="shT" style="font-size:19px">'+t("shareTitle")+'</h1><p class="small muted">'+t(id+"_title",lp(id))+'</p>'+
+      '<h1 id="shT" style="font-size:19px">'+t("shareTitle")+'</h1><p class="small muted">'+docTitle(id)+'</p>'+
       '<h3 style="margin-top:12px">'+t("shareWith")+'</h3><div class="stack">'+
       ["sagor","partner","expoinvoice"].map(o=>'<button type="button" class="choice" data-act="shWho" data-v="'+o+'" aria-pressed="'+(w===o)+'"><span class="ic '+({sagor:"ic-blue",partner:"ic-red",expoinvoice:"ic-green"}[o])+'">'+ic({sagor:"brief",partner:"people",expoinvoice:"doc"}[o])+'</span><span class="tx"><b>'+esc(whoName(o))+'</b></span><span class="tick">'+(w===o?ic("check",14):"")+'</span></button>').join("")+
       '</div><label class="check" style="margin-top:12px"><input type="checkbox" data-chg="shok"'+(UI.sheet.ok?" checked":"")+'><span>'+t("shareConsent",{who:esc(whoName(w))})+'</span></label>'+
       '<div class="actions"><button type="button" class="btn" id="shgo" data-act="shConfirm"'+(UI.sheet.ok?"":" disabled")+'>'+ic("share",18)+t("shareConfirm")+'</button><button type="button" class="btn ghost" data-act="closeSheet">'+t("cancel")+'</button></div></div></div>';
+  }
+  if(UI.sheet && UI.sheet.type==="flags"){
+    const keys = FLAGS[S.lang]||[];
+    const show = v => esc(Array.isArray(v) ? v.join(" • ") : v);
+    h += '<div class="overlay" data-act="closeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="flT" lang="nl"><div class="grab"></div>'+
+      '<h1 id="flT" style="font-size:19px">Te controleren: '+keys.length+' zinnen ('+S.lang.toUpperCase()+')</h1><p class="small muted">NL-bron en vertaling naast elkaar. {…} = wordt automatisch ingevuld.</p>'+
+      keys.map(k=>'<div class="flagrow"><code>'+esc(k)+'</code><div><b>NL:</b> '+show(T.nl[k])+'</div><div lang="'+S.lang+'"><b>'+S.lang.toUpperCase()+':</b> '+show(T[S.lang][k])+'</div></div>').join("")+
+      '<div class="actions"><button type="button" class="btn ghost" data-act="closeSheet">Sluiten</button></div></div></div>';
   }
   if(UI.toast) h += '<div class="toast" role="status">'+esc(UI.toast)+'</div>';
   layer.innerHTML = h;
@@ -1143,8 +1409,8 @@ const ACT = {
   enable(v){ S.consent[LETTERS[v].dom] = true; save(); openLetter(v); },
   addAgenda(v){ if(!inAgenda(v)) S.agenda.push({id:v, date:iso(deadline(v)), rem:3}); save(); render(); toast(tt("addedToast")); },
   saveVault(v){ ensureVault(v); save(); render(); toast(tt("savedToast")); },
-  sagor(v){ UI.form = {ok:false, note:""}; go("sagor", v); },
-  sgsend(v){ if(!UI.form.ok) return; const doc = ensureVault(v);
+  sagor(v){ UI.form = {ok:false, ok2:false, note:""}; go("sagor", v); },
+  sgsend(v){ if(!(UI.form.ok && UI.form.ok2)) return; const doc = ensureVault(v);
     if(doc.shared.indexOf("sagor")<0) doc.shared.push("sagor");
     logPush(doc,{t:"request"});
     S.requests.push({id:v, note:UI.form.note, d:iso(today())}); /* blijft lokaal, er wordt niets verstuurd */
@@ -1158,7 +1424,11 @@ const ACT = {
   unshare(v){ const doc = inVault(v); doc.shared.forEach(w=>logPush(doc,{t:"stopped", w:w})); doc.shared = []; save(); render(); toast(tt("stoppedToast")); },
   closeSheet(){ UI.sheet = null; renderLayer(); },
   ics(){ downloadIcs(); },
-  reset(){ const l = S.lang; S = fresh(); S.lang = l; UI.form={ok:false,note:""}; save(); render(); toast(tt("resetToast")); }
+  mod(v){ if(v==="docs") return go("vault"); const m = MODULES.find(x=>x.id===v); if(m.dom && !S.consent[m.dom]) return toast(tt("consentOff",{dom:tt("dom_"+m.dom)})); toast(tt("modConceptToast")); },
+  aiShow(){ UI.aiOpen = !UI.aiOpen; render(); },
+  biz(){ toast(tt("bizToast")); },
+  flags(){ UI.sheet = {type:"flags"}; renderLayer(); },
+  reset(){ const l = S.lang; S = fresh(); S.lang = l; UI.form={ok:false,ok2:false,note:""}; save(); render(); toast(tt("resetToast")); }
 };
 document.addEventListener("click", ev=>{
   const el = ev.target.closest("[data-act]"); if(!el) return;
@@ -1168,7 +1438,7 @@ document.addEventListener("click", ev=>{
 document.addEventListener("change", ev=>{
   const el = ev.target, k = el.getAttribute("data-chg"); if(!k) return;
   if(k==="rem"){ const a = inAgenda(el.getAttribute("data-v")); a.rem = +el.value; save(); render(); }
-  if(k==="sgok"){ UI.form.ok = el.checked; document.getElementById("sgsend").disabled = !el.checked; }
+  if(k==="sgok"||k==="sgok2"){ UI.form[k==="sgok"?"ok":"ok2"] = el.checked; document.getElementById("sgsend").disabled = !(UI.form.ok && UI.form.ok2); }
   if(k==="shok"){ UI.sheet.ok = el.checked; document.getElementById("shgo").disabled = !el.checked; }
 });
 document.addEventListener("input", ev=>{ if(ev.target.getAttribute("data-inp")==="note") UI.form.note = ev.target.value; });
