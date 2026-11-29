@@ -1,6 +1,14 @@
 # ExpoLife – PROJECT_STATUS
 
-_Laatst bijgewerkt: 29-11-2026 · Stap 1 klaar (samengevoegde versie) + voorbereiding stap 2 · Concept • Demogegevens_
+_Laatst bijgewerkt: 29-11-2026 · Stap 1 klaar (samengevoegde versie) + iconenset + voorbereiding stap 2 · Concept • Demogegevens_
+
+## Nieuw: iconenset v1 (29-11-2026)
+- **25 diensticonen in eigen ontwerp** (geen iconenbibliotheek, geen licentie nodig): de 12 modules, werk, zzp, Belastingdienst, Toeslagen, gemeente, CJIB, btw, "Sagor regelt het", Expo AI, kluis, agenda, scannen en privacy. Ook de interface-iconen zijn in dezelfde stijl opnieuw getekend.
+- Stijl: 24px-raster, lijndikte 1,8, ronde uiteinden, **duotone** (lijn + vlak op 16%), op een zachte kleurtegel met verloop. Kleuren volgen je ontwerpbeeld (groen, roze, blauw, paars, oranje, cyaan, navy).
+- In de demo vervangen: modules, toestemmingsdomeinen, profielen, brieven (per afzender een eigen icoon), kluis, Sagor-knop en de onderste balk.
+- Losse bestanden voor de app en Figma: `iconen/tegel/*.svg` (48×48 met kleurtegel) en `iconen/lijn/*.svg` (24×24, neemt de tekstkleur over). Overzicht: `iconen/iconen.html`. Eén bron: `iconen/maak-iconen.py` maakt de SVG's en de iconen in de demo.
+- Status: GEBOUWD; gecontroleerd op 64 px en 150 px en in de demo (alle tests groen). **Nog niet getest** op echte schermen en niet door een ontwerper beoordeeld. Een app-icoon (voor de App Store) is nog niet gemaakt.
+
 
 Status-labels: **GEBOUWD** = bestaat en werkt · **GETEST** = automatisch of handmatig gecontroleerd · **ONTWERP** = alleen bedacht of nagebootst · **GEMELD** = staat in een andere sessie, niet in deze repository, niet door mij gecontroleerd.
 
@@ -33,6 +41,7 @@ Behouden uit deze versie: 5 voorbeeldbrieven, profiel → "Voor jou", delen met 
 | `expolife-rekenmodel.xlsx` | Rekenmodel: aannames (geel), uitkomsten 250/1.000/5.000, gevoeligheid | GEBOUWD, formules GETEST |
 | `expolife-woordenlijst.xlsx` | 33 vaktermen NL/EN/SQ/MK met kolommen voor de controleur | GEBOUWD, NIET gecontroleerd |
 | `GEBRUIKERSTEST.md` | Script gebruikerstest met scorekaart en beslisregels | ONTWERP |
+| `iconen/` | Iconenset v1: 25 SVG-tegels, 25 lijniconen, overzichtspagina, generator | GEBOUWD |
 | `PROJECT_STATUS.md` | Dit bestand | – |
 
 ### Kernflow in de demo

@@ -108,7 +108,7 @@ p{margin:0 0 10px}
 .uprow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .upbtn{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px dashed #B7C6DA;background:#fff;border-radius:var(--r);padding:16px 8px;color:var(--navy);font-weight:600;font-size:14px}
 .letterpick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
-.letterpick .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none}
+.letterpick .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
 .letterpick .tx{flex:1;min-width:0}
 .letterpick b{display:block;color:var(--navy);font-size:14px}
 .letterpick span{font-size:12.5px;color:var(--muted)}
@@ -125,7 +125,7 @@ p{margin:0 0 10px}
 @media (prefers-reduced-motion:reduce){.spinner{animation:none}}
 /* Explanation */
 .lhead{display:flex;gap:12px;align-items:flex-start}
-.lhead .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.lhead .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .fact{background:var(--bg);border-radius:10px;padding:8px 10px}
 .fact span{display:block;font-size:11.5px;color:var(--muted)}
@@ -167,7 +167,7 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:1
 /* Vault */
 .vitem{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
 .vitem .row{display:flex;gap:12px;align-items:flex-start}
-.vitem .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none}
+.vitem .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none}
 .vitem .tx{flex:1;min-width:0}
 .vitem .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .vitem .btns .btn{flex:1 1 auto;width:auto}
@@ -187,14 +187,18 @@ nav.bottom button[aria-current="page"]{color:var(--blue);font-weight:600}
 mark.rv{background:var(--mark);color:inherit;border-bottom:2px dotted #B08900;padding:0 1px;border-radius:2px}
 mark.rv::after{content:" ⚑";font-size:.8em;color:#8A6A00}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.ic-green{background:var(--green-s);color:var(--green)}
-.ic-blue{background:var(--blue-s);color:var(--blue)}
-.ic-orange{background:var(--orange-s);color:var(--orange)}
-.ic-red{background:var(--red-s);color:var(--red)}
-.ic-violet{background:var(--violet-s);color:#5B3FC4}
+/* Iconen: duotone (lijn + vlak 16%) op zachte kleurtegel */
+svg .d{fill:currentColor;fill-opacity:.16;stroke:none}
+svg .f{fill:currentColor;stroke:none}
+.ic-green{background:linear-gradient(145deg,#EAF8F0,#D2F0DE);color:#12804A;box-shadow:inset 0 0 0 1px rgba(18,128,74,.08)}
+.ic-blue{background:linear-gradient(145deg,#EAF2FE,#D3E3FC);color:#1668E3;box-shadow:inset 0 0 0 1px rgba(22,104,227,.08)}
+.ic-orange{background:linear-gradient(145deg,#FFF2E8,#FDE0CB);color:#C25A12;box-shadow:inset 0 0 0 1px rgba(194,90,18,.08)}
+.ic-red{background:linear-gradient(145deg,#FDEEF0,#F9D9DE);color:#C2364A;box-shadow:inset 0 0 0 1px rgba(194,54,74,.08)}
+.ic-violet{background:linear-gradient(145deg,#F1EEFD,#E0D9FA);color:#5B3FC4;box-shadow:inset 0 0 0 1px rgba(91,63,196,.08)}
+.ic-cyan{background:linear-gradient(145deg,#E7F7FC,#CDEDF7);color:#0E7FA8;box-shadow:inset 0 0 0 1px rgba(14,127,168,.08)}
 .modgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .mod{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);min-width:0}
-.mod .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:2px}
+.mod .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:2px}
 .mod b{color:var(--navy);font-size:14px}
 .mod .small{line-height:1.35;font-size:12px}
 .mod .tag{margin-top:4px}
@@ -958,24 +962,24 @@ const LETTERS = {
         {name:"Belastingdienst – Voorlopige aanslag (zoek op ‘voorlopige aanslag’)", url:"https://www.belastingdienst.nl/"},
         {name:"Algemene wet inzake rijksbelastingen (AWR)", url:"https://wetten.overheid.nl/BWBR0002320/"},
         {name:"Invorderingswet 1990 (aanmaning, dwangbevel)", url:"https://wetten.overheid.nl/zoeken?keyword=Invorderingswet%201990"}]},
-  toe:{dom:"money", sender:"Belastingdienst – Dienst Toeslagen", ago:9, amount:486, icon:"heart", color:"ic-red",
+  toe:{dom:"money", sender:"Belastingdienst – Dienst Toeslagen", ago:9, amount:486, icon:"toeslag", color:"ic-red",
        sources:[
         {name:"Dienst Toeslagen – Toeslag terugbetalen (zoek op ‘terugbetalen’)", url:"https://www.belastingdienst.nl/"},
         {name:"Algemene wet inkomensafhankelijke regelingen (Awir)", url:"https://wetten.overheid.nl/BWBR0018472/"},
         {name:"Algemene wet bestuursrecht, art. 6:7 (bezwaartermijn 6 weken)", url:"https://wetten.overheid.nl/BWBR0005537/"},
         {name:"Algemene termijnenwet (termijn eindigt op weekend/feestdag)", url:"https://wetten.overheid.nl/zoeken?keyword=Algemene%20termijnenwet"}]},
-  woz:{dom:"housing", sender:"Gemeente Den Haag", ago:6, amount:1046, woz:312000, icon:"house", color:"ic-orange",
+  woz:{dom:"housing", sender:"Gemeente Den Haag", ago:6, amount:1046, woz:312000, icon:"cityhall", color:"ic-orange",
        sources:[
         {name:"Wet waardering onroerende zaken (Wet WOZ)", url:"https://wetten.overheid.nl/BWBR0007119/"},
         {name:"Overheid.nl – WOZ-waarde en bezwaar", url:"https://www.overheid.nl/"},
         {name:"Algemene wet bestuursrecht, art. 6:7 (bezwaartermijn 6 weken)", url:"https://wetten.overheid.nl/BWBR0005537/"},
         {name:"Algemene termijnenwet (termijn eindigt op weekend/feestdag)", url:"https://wetten.overheid.nl/zoeken?keyword=Algemene%20termijnenwet"}]},
-  cjib:{dom:"mobility", sender:"CJIB", ago:5, amount:123, icon:"car", color:"ic-violet",
+  cjib:{dom:"mobility", sender:"CJIB", ago:5, amount:123, icon:"speedo", color:"ic-violet",
        sources:[
         {name:"CJIB – Verkeersboete betalen of beroep instellen", url:"https://www.cjib.nl/"},
         {name:"Wet administratiefrechtelijke handhaving verkeersvoorschriften (Wahv)", url:"https://wetten.overheid.nl/zoeken?keyword=Wahv"},
         {name:"Algemene termijnenwet (termijn eindigt op weekend/feestdag)", url:"https://wetten.overheid.nl/zoeken?keyword=Algemene%20termijnenwet"}]},
-  btw:{dom:"work", sender:"Belastingdienst", ago:3, amount:null, icon:"chart", color:"ic-green", biz:true,
+  btw:{dom:"work", sender:"Belastingdienst", ago:3, amount:null, icon:"receipt", color:"ic-green", biz:true,
        sources:[
         {name:"Belastingdienst – Btw-aangifte doen en betalen (zoek op ‘aangifte omzetbelasting’)", url:"https://www.belastingdienst.nl/"},
         {name:"Wet op de omzetbelasting 1968", url:"https://wetten.overheid.nl/zoeken?keyword=Wet%20op%20de%20omzetbelasting%201968"},
@@ -993,7 +997,7 @@ const ORIG = {
   woz:"GEMEENTE DEN HAAG\nAanslag gemeentelijke belastingen {y} en WOZ-beschikking\nAanslagnummer: 0000000000 (demo)\nDagtekening: {ld}\n\nVastgestelde WOZ-waarde: {woz} (waardepeildatum 1 januari {yp})\nTotaal te betalen: {amount}\n\nBent u het niet eens met de WOZ-waarde of de aanslag? Dan kunt u binnen 6 weken na de dagtekening bezwaar maken.\n\n— Voorbeeldbrief, geen echt document —"
 };
 /* Eigen documenten (voorbeeld): staan in de kluis, zonder uitleg */
-const SAMPLES = {lease:{icon:"house", color:"ic-orange"}, payslip:{icon:"brief", color:"ic-violet"}};
+const SAMPLES = {lease:{icon:"house", color:"ic-blue"}, payslip:{icon:"doc", color:"ic-orange"}};
 function meta(id){ return LETTERS[id] || SAMPLES[id]; }
 function docTitle(id){ return LETTERS[id] ? t(id+"_title", lp(id)) : t("doc_"+id); }
 function docSub(id){ return LETTERS[id] ? esc(LETTERS[id].sender) : t("docNoEx"); }
@@ -1003,48 +1007,65 @@ const PLANS = [
   {id:"family", price:14.99}
 ];
 const DOMAINS = [
-  {id:"money", icon:"coins", color:"ic-green"},
+  {id:"money", icon:"wallet", color:"ic-green"},
   {id:"housing", icon:"house", color:"ic-blue"},
-  {id:"family", icon:"people", color:"ic-red"},
-  {id:"work", icon:"brief", color:"ic-violet"},
-  {id:"mobility", icon:"car", color:"ic-violet"},
-  {id:"health", icon:"heart", color:"ic-green"}
+  {id:"family", icon:"family", color:"ic-red"},
+  {id:"work", icon:"case", color:"ic-violet"},
+  {id:"mobility", icon:"car", color:"ic-cyan"},
+  {id:"health", icon:"health", color:"ic-green"}
 ];
 const PROFILES = [
-  {id:"employee", icon:"brief", color:"ic-blue"},
-  {id:"zzp", icon:"chart", color:"ic-green"},
-  {id:"family", icon:"people", color:"ic-red"},
+  {id:"employee", icon:"case", color:"ic-blue"},
+  {id:"zzp", icon:"laptop", color:"ic-green"},
+  {id:"family", icon:"family", color:"ic-red"},
   {id:"tenant", icon:"house", color:"ic-orange"}
 ];
 
 /* ---------- Iconen (inline SVG) ---------- */
 const P = {
-  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
-  scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/>',
-  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',
-  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
-  doc:'<path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/>',
-  check:'<path d="M5 12l5 5 9-10"/>',
-  chev:'<path d="M9 6l6 6-6 6"/>',
-  left:'<path d="M15 6l-6 6 6 6"/>',
-  camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="4"/>',
-  upload:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/>',
-  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
-  flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
-  bank:'<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
-  heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
-  house:'<path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
-  coins:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
-  people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/>',
-  brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/>',
-  car:'<path d="M5 16l1.5-6A2 2 0 018.4 8.5h7.2a2 2 0 011.9 1.5L19 16"/><rect x="3" y="13" width="18" height="5" rx="1.5"/><circle cx="7.5" cy="15.5" r=".8"/><circle cx="16.5" cy="15.5" r=".8"/>',
-  chart:'<path d="M5 20V12M10 20V8M15 20v-6M20 20V5"/>',
-  send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
-  sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
-  bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>',
-  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
-  share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/>'
+  wallet:"<rect class=\"d\" x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"3\"/><rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M6.5 6 15 3.2l1.6 2.8\"/><path d=\"M21 10.5h-3.5a2.5 2.5 0 0 0 0 5H21\"/><circle class=\"f\" cx=\"17.6\" cy=\"13\" r=\"1\"/>",
+  family:"<circle class=\"d\" cx=\"8\" cy=\"7\" r=\"2.6\"/><circle cx=\"8\" cy=\"7\" r=\"2.6\"/><circle class=\"d\" cx=\"16\" cy=\"7\" r=\"2.6\"/><circle cx=\"16\" cy=\"7\" r=\"2.6\"/><circle class=\"d\" cx=\"12\" cy=\"12.6\" r=\"1.9\"/><circle cx=\"12\" cy=\"12.6\" r=\"1.9\"/><path d=\"M3.5 20v-2.3A4.7 4.7 0 0 1 8 13\"/><path d=\"M20.5 20v-2.3A4.7 4.7 0 0 0 16 13\"/><path d=\"M9 20v-.8a3 3 0 0 1 6 0v.8\"/>",
+  house:"<path class=\"d\" d=\"M5 10.5V20h14v-9.5L12 5z\"/><path d=\"M5 10.5V20h14v-9.5L12 5z\"/><path d=\"M3 11.5 12 4l9 7.5\"/><path d=\"M10 20v-5.5h4V20\"/><path d=\"M16 6.4V4.5h2v3.5\"/>",
+  health:"<path class=\"d\" d=\"M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z\"/><path d=\"M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z\"/><path d=\"M7.2 12.5h2.4l1.4-2.4 2 4.8 1.4-2.4h2.4\"/>",
+  car:"<rect class=\"d\" x=\"4\" y=\"12\" width=\"16\" height=\"5\" rx=\"1.6\"/><rect x=\"4\" y=\"12\" width=\"16\" height=\"5\" rx=\"1.6\"/><path d=\"M4.6 12.2 6 8a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 8l1.4 4.2\"/><path d=\"M6.5 17v2M17.5 17v2\"/><path d=\"M8 9.8h8\"/><circle class=\"f\" cx=\"7.6\" cy=\"14.5\" r=\"1\"/><circle class=\"f\" cx=\"16.4\" cy=\"14.5\" r=\"1\"/>",
+  plane:"<g transform=\"rotate(45 12 12)\"><path class=\"d\" d=\"M12 2.8c.9 0 1.5 1 1.5 2.2v4.6l7 4.2v1.9l-7-2.1v4.4l2.2 1.7V21L12 20l-3.7 1v-1.3l2.2-1.7v-4.4l-7 2.1v-1.9l7-4.2V5c0-1.2.6-2.2 1.5-2.2z\"/><path d=\"M12 2.8c.9 0 1.5 1 1.5 2.2v4.6l7 4.2v1.9l-7-2.1v4.4l2.2 1.7V21L12 20l-3.7 1v-1.3l2.2-1.7v-4.4l-7 2.1v-1.9l7-4.2V5c0-1.2.6-2.2 1.5-2.2z\"/></g>",
+  doc:"<path class=\"d\" d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/><path d=\"M8.5 13h7M8.5 16.5h4.5\"/>",
+  cap:"<path class=\"d\" d=\"M2.5 9 12 4.5 21.5 9 12 13.5z\"/><path d=\"M2.5 9 12 4.5 21.5 9 12 13.5z\"/><path d=\"M6.5 11.2v4.3c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.3\"/><path d=\"M21.5 9v5\"/>",
+  shieldcheck:"<path class=\"d\" d=\"M12 3 19.5 6v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z\"/><path d=\"M12 3 19.5 6v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z\"/><path d=\"m8.6 12 2.4 2.4 4.4-4.8\"/>",
+  bars:"<rect class=\"d\" x=\"4\" y=\"13\" width=\"3.6\" height=\"7\" rx=\"1\"/><rect x=\"4\" y=\"13\" width=\"3.6\" height=\"7\" rx=\"1\"/><rect class=\"d\" x=\"10.2\" y=\"9\" width=\"3.6\" height=\"11\" rx=\"1\"/><rect x=\"10.2\" y=\"9\" width=\"3.6\" height=\"11\" rx=\"1\"/><rect class=\"d\" x=\"16.4\" y=\"5\" width=\"3.6\" height=\"15\" rx=\"1\"/><rect x=\"16.4\" y=\"5\" width=\"3.6\" height=\"15\" rx=\"1\"/><path d=\"M3 21h18\"/>",
+  chair:"<path class=\"d\" d=\"M4 12a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z\"/><path d=\"M4 12a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z\"/><path d=\"M6 10.4V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3.4\"/><path d=\"M6.5 18v2M17.5 18v2\"/>",
+  robot:"<rect class=\"d\" x=\"5\" y=\"8\" width=\"14\" height=\"11\" rx=\"3.5\"/><rect x=\"5\" y=\"8\" width=\"14\" height=\"11\" rx=\"3.5\"/><path d=\"M12 8V5.3\"/><circle class=\"f\" cx=\"12\" cy=\"4.2\" r=\"1.2\"/><circle class=\"f\" cx=\"9.5\" cy=\"12.8\" r=\"1.2\"/><circle class=\"f\" cx=\"14.5\" cy=\"12.8\" r=\"1.2\"/><path d=\"M10 16.1c1.2.8 2.8.8 4 0\"/><path d=\"M3 12v3M21 12v3\"/>",
+  case:"<rect class=\"d\" x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2.5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"/><path d=\"M3 12.5h18\"/><path d=\"M10.8 12.5V14h2.4v-1.5\"/>",
+  laptop:"<rect class=\"d\" x=\"4.5\" y=\"5\" width=\"15\" height=\"10.5\" rx=\"1.6\"/><rect x=\"4.5\" y=\"5\" width=\"15\" height=\"10.5\" rx=\"1.6\"/><path d=\"M2.5 19h19\"/><path d=\"M4.5 15.5 3 19M19.5 15.5 21 19\"/><path d=\"M10.5 8.5h3\"/>",
+  bank:"<path class=\"d\" d=\"M3 9.5 12 4l9 5.5z\"/><path d=\"M3 9.5 12 4l9 5.5z\"/><path d=\"M5.5 11v6.5M10 11v6.5M14 11v6.5M18.5 11v6.5\"/><path d=\"M4.5 17.5h15M3 20.5h18\"/>",
+  toeslag:"<path class=\"d\" d=\"M12 11.2s-3.4-2-3.4-4.5A1.9 1.9 0 0 1 12 5.4a1.9 1.9 0 0 1 3.4 1.3c0 2.5-3.4 4.5-3.4 4.5z\"/><path d=\"M12 11.2s-3.4-2-3.4-4.5A1.9 1.9 0 0 1 12 5.4a1.9 1.9 0 0 1 3.4 1.3c0 2.5-3.4 4.5-3.4 4.5z\"/><path d=\"M3 14.5h2.6l3.2 1.3h3.3a1.4 1.4 0 0 1 0 2.8H9.4\"/><path d=\"M12.3 18.6l5.1-1.9a1.5 1.5 0 0 1 1.4 2.6l-5.1 2.6a3 3 0 0 1-2 .2L6 21H3\"/>",
+  cityhall:"<rect class=\"d\" x=\"4\" y=\"10\" width=\"16\" height=\"10.5\" rx=\"1\"/><rect x=\"4\" y=\"10\" width=\"16\" height=\"10.5\" rx=\"1\"/><path d=\"M9.5 10V6.6L12 4l2.5 2.6V10\"/><path d=\"M10.5 20.5v-3.7h3v3.7\"/><path d=\"M7 13.5h1.5M15.5 13.5H17M7 16.8h1.5M15.5 16.8H17\"/><path d=\"M2.5 20.5h19\"/>",
+  speedo:"<path class=\"d\" d=\"M4.2 17a8.3 8.3 0 1 1 15.6 0z\"/><path d=\"M4.2 17a8.3 8.3 0 1 1 15.6 0z\"/><path d=\"m12 14 3.6-4.2\"/><circle class=\"f\" cx=\"12\" cy=\"14.2\" r=\"1.4\"/><path d=\"M7 12.6h1M12 7.6v1M16.9 12.6h-1\"/>",
+  receipt:"<path class=\"d\" d=\"M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21z\"/><path d=\"M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21z\"/><path d=\"m9.6 14.6 4.8-5.2\"/><circle class=\"f\" cx=\"10\" cy=\"10\" r=\"1.1\"/><circle class=\"f\" cx=\"14\" cy=\"14\" r=\"1.1\"/>",
+  clipboard:"<rect class=\"d\" x=\"5\" y=\"4.5\" width=\"14\" height=\"16.5\" rx=\"2\"/><rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16.5\" rx=\"2\"/><rect x=\"9\" y=\"3\" width=\"6\" height=\"3.2\" rx=\"1\"/><path d=\"m9 13.2 2 2 4-4.6\"/>",
+  sparkle:"<path class=\"d\" d=\"M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7z\"/><path d=\"M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7z\"/><path class=\"d\" d=\"M18 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z\"/><path d=\"M18 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z\"/>",
+  safe:"<rect class=\"d\" x=\"3.5\" y=\"4\" width=\"17\" height=\"15\" rx=\"2.5\"/><rect x=\"3.5\" y=\"4\" width=\"17\" height=\"15\" rx=\"2.5\"/><circle cx=\"11\" cy=\"11.5\" r=\"3.4\"/><circle class=\"f\" cx=\"11\" cy=\"11.5\" r=\"1.1\"/><path d=\"M17.5 9.5v4\"/><path d=\"M7 19v1.8M17 19v1.8\"/>",
+  people:"<circle class=\"d\" cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"9\" cy=\"8\" r=\"3\"/><circle class=\"d\" cx=\"17\" cy=\"9\" r=\"2.4\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M3 20a6 6 0 0 1 12 0M15.4 14.4c3 .1 5.6 2 5.6 5.1\"/>",
+  home:"<path class=\"d\" d=\"M5 10.3V20h5v-5h4v5h5v-9.7L12 4.5z\"/><path d=\"M5 10.3V20h5v-5h4v5h5v-9.7L12 4.5z\"/><path d=\"M3 12 12 4.5 21 12\"/>",
+  scan:"<path d=\"M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16\"/><rect class=\"d\" x=\"7.5\" y=\"7\" width=\"9\" height=\"10\" rx=\"1.2\"/><rect x=\"7.5\" y=\"7\" width=\"9\" height=\"10\" rx=\"1.2\"/><path d=\"M10 10.5h4M10 13.5h3\"/>",
+  cal:"<rect class=\"d\" x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/><circle class=\"f\" cx=\"8\" cy=\"14\" r=\"1\"/><circle class=\"f\" cx=\"12\" cy=\"14\" r=\"1\"/><circle class=\"f\" cx=\"16\" cy=\"14\" r=\"1\"/>",
+  lock:"<rect class=\"d\" x=\"4.5\" y=\"10\" width=\"15\" height=\"11\" rx=\"2.5\"/><rect x=\"4.5\" y=\"10\" width=\"15\" height=\"11\" rx=\"2.5\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3\"/><circle class=\"f\" cx=\"12\" cy=\"15.5\" r=\"1.3\"/>",
+  shield:"<path class=\"d\" d=\"M12 3 19.5 6v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z\"/><path d=\"M12 3 19.5 6v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z\"/>",
+  check:"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>",
+  chev:"<path d=\"M9 6l6 6-6 6\"/>",
+  left:"<path d=\"M15 6l-6 6 6 6\"/>",
+  camera:"<path class=\"d\" d=\"M4 8h3l1.8-2.7h6.4L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><path d=\"M4 8h3l1.8-2.7h6.4L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.6\"/>",
+  upload:"<path d=\"M12 15.5V4M7.5 8.5 12 4l4.5 4.5\"/><path class=\"d\" d=\"M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15\"/><path d=\"M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15\"/>",
+  info:"<circle class=\"d\" cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5.5\"/><circle class=\"f\" cx=\"12\" cy=\"7.8\" r=\"1.1\"/>",
+  flag:"<path class=\"d\" d=\"M5 4h11l-2 4 2 4H5z\"/><path d=\"M5 4h11l-2 4 2 4H5z\"/><path d=\"M5 21V4\"/>",
+  bell:"<path class=\"d\" d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z\"/><path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>",
+  send:"<path class=\"d\" d=\"M21 3 3 10.5l7 3 3 7z\"/><path d=\"M21 3 3 10.5l7 3 3 7z\"/><path d=\"M21 3 10 13.5\"/>",
+  share:"<circle class=\"d\" cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle class=\"d\" cx=\"18\" cy=\"6\" r=\"2.6\"/><circle cx=\"18\" cy=\"6\" r=\"2.6\"/><circle class=\"d\" cx=\"18\" cy=\"18\" r=\"2.6\"/><circle cx=\"18\" cy=\"18\" r=\"2.6\"/><path d=\"M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6\"/>",
+  grid:"<rect class=\"d\" x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect class=\"d\" x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect class=\"d\" x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect class=\"d\" x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>",
+  coins:"<rect class=\"d\" x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"3\"/><rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M6.5 6 15 3.2l1.6 2.8\"/><path d=\"M21 10.5h-3.5a2.5 2.5 0 0 0 0 5H21\"/><circle class=\"f\" cx=\"17.6\" cy=\"13\" r=\"1\"/>",
+  heart:"<path class=\"d\" d=\"M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z\"/><path d=\"M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z\"/><path d=\"M7.2 12.5h2.4l1.4-2.4 2 4.8 1.4-2.4h2.4\"/>",
+  brief:"<rect class=\"d\" x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2.5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7\"/><path d=\"M3 12.5h18\"/><path d=\"M10.8 12.5V14h2.4v-1.5\"/>",
+  chart:"<rect class=\"d\" x=\"4\" y=\"13\" width=\"3.6\" height=\"7\" rx=\"1\"/><rect x=\"4\" y=\"13\" width=\"3.6\" height=\"7\" rx=\"1\"/><rect class=\"d\" x=\"10.2\" y=\"9\" width=\"3.6\" height=\"11\" rx=\"1\"/><rect x=\"10.2\" y=\"9\" width=\"3.6\" height=\"11\" rx=\"1\"/><rect class=\"d\" x=\"16.4\" y=\"5\" width=\"3.6\" height=\"15\" rx=\"1\"/><rect x=\"16.4\" y=\"5\" width=\"3.6\" height=\"15\" rx=\"1\"/><path d=\"M3 21h18\"/>"
 };
 function ic(name, size){ size=size||20; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[name]+'</svg>'; }
 const LOGO = '<svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M12 1l10.4 6v12L12 25 1.6 19V7z" fill="#1668E3"/><path d="M12 6.5l5.6 3.2v6.6L12 19.5l-5.6-3.2V9.7z" fill="#fff"/><path d="M12 10l2.6 1.5v3L12 16l-2.6-1.5v-3z" fill="#36C2F0"/></svg>';
@@ -1166,12 +1187,12 @@ function steps(n){ return '<div class="steps" aria-hidden="true">'+[1,2,3].map(i
 function vProfile(){
   return steps(2)+'<h1>'+t("profTitle")+'</h1><p class="muted">'+t("profSub")+'</p><div class="stack">'+
     PROFILES.map(p=>{ const on = S.profile.indexOf(p.id)>=0;
-      return '<button type="button" class="choice" data-act="prof" data-v="'+p.id+'" aria-pressed="'+on+'"><span class="ic '+p.color+'">'+ic(p.icon)+'</span><span class="tx"><b>'+t("prof_"+p.id)+'</b><span>'+t("prof_"+p.id+"_d")+'</span></span><span class="tick">'+(on?ic("check",14):"")+'</span></button>'; }).join("")+
+      return '<button type="button" class="choice" data-act="prof" data-v="'+p.id+'" aria-pressed="'+on+'"><span class="ic '+p.color+'">'+ic(p.icon,22)+'</span><span class="tx"><b>'+t("prof_"+p.id)+'</b><span>'+t("prof_"+p.id+"_d")+'</span></span><span class="tick">'+(on?ic("check",14):"")+'</span></button>'; }).join("")+
     '</div><p class="small muted" style="margin-top:10px">'+t("prof_hint")+'</p>'+
     '<div class="actions"><button type="button" class="btn" data-act="step" data-v="consent">'+t("next")+' '+ic("chev",18)+'</button><button type="button" class="btn ghost" data-act="step" data-v="lang">'+t("back")+'</button></div>';
 }
 function domainRows(){
-  return DOMAINS.map(d=>'<div class="domrow"><span class="ic '+d.color+'" style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none">'+ic(d.icon)+'</span><span style="flex:1"><b style="color:var(--navy)">'+t("dom_"+d.id)+'</b><br><span class="small muted">'+t("dom_"+d.id+"_d")+'</span></span><button type="button" class="sw" role="switch" aria-checked="'+!!S.consent[d.id]+'" data-act="cons" data-v="'+d.id+'" aria-label="'+esc(tt("dom_"+d.id))+'"></button></div>').join("");
+  return DOMAINS.map(d=>'<div class="domrow"><span class="ic '+d.color+'" style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none">'+ic(d.icon,22)+'</span><span style="flex:1"><b style="color:var(--navy)">'+t("dom_"+d.id)+'</b><br><span class="small muted">'+t("dom_"+d.id+"_d")+'</span></span><button type="button" class="sw" role="switch" aria-checked="'+!!S.consent[d.id]+'" data-act="cons" data-v="'+d.id+'" aria-label="'+esc(tt("dom_"+d.id))+'"></button></div>').join("");
 }
 function vConsent(){
   return steps(3)+'<h1>'+t("consTitle")+'</h1><p class="muted">'+t("consSub")+'</p><div class="stack">'+domainRows()+'</div>'+
@@ -1190,8 +1211,8 @@ function vHome(){
     '<button type="button" class="scanhero" data-act="nav" data-v="scan"><span class="ic">'+ic("scan",26)+'</span><span><b>'+t("scanCta")+'</b><span>'+t("scanCtaSub")+'</span></span></button>'+
     '<div class="statusrow">'+status+'<span class="muted small">'+ic("lock",14)+' '+t("private")+'</span></div>'+
     '<h2>'+t("upcoming")+'</h2>'+(ag.length ? '<div class="stack">'+ag.map(deadlineRow).join("")+'</div>' : '<div class="empty">'+t("noDeadlines")+'</div>')+
-    (S.vault.some(v=>LETTERS[v.id]) ? '<h2>'+t("recentDocs")+'</h2><div class="stack">'+S.vault.filter(v=>LETTERS[v.id]).slice(-2).reverse().map(v=>'<button type="button" class="letterpick" data-act="open" data-v="'+v.id+'"><span class="ic '+LETTERS[v.id].color+'">'+ic(LETTERS[v.id].icon)+'</span><span class="tx"><b>'+t(v.id+"_title",lp(v.id))+'</b><span>'+esc(LETTERS[v.id].sender)+'</span></span><span class="tag '+(v.shared.length?"shared":"priv")+'">'+(v.shared.length?t("sharedWith",{who:esc(v.shared.map(whoName).join(", "))}):t("private"))+'</span></button>').join("")+'</div>' : '')+
-    '<h2 class="sr">Sagor</h2><div class="sagorcard" style="margin-top:18px">'+ic("brief",22)+'<span>'+t("sagorBanner")+(S.profile.indexOf("zzp")>=0?' <span class="tag you">'+t("forYou")+'</span>':'')+'</span></div>'+
+    (S.vault.some(v=>LETTERS[v.id]) ? '<h2>'+t("recentDocs")+'</h2><div class="stack">'+S.vault.filter(v=>LETTERS[v.id]).slice(-2).reverse().map(v=>'<button type="button" class="letterpick" data-act="open" data-v="'+v.id+'"><span class="ic '+LETTERS[v.id].color+'">'+ic(LETTERS[v.id].icon,23)+'</span><span class="tx"><b>'+t(v.id+"_title",lp(v.id))+'</b><span>'+esc(LETTERS[v.id].sender)+'</span></span><span class="tag '+(v.shared.length?"shared":"priv")+'">'+(v.shared.length?t("sharedWith",{who:esc(v.shared.map(whoName).join(", "))}):t("private"))+'</span></button>').join("")+'</div>' : '')+
+    '<h2 class="sr">Sagor</h2><div class="sagorcard" style="margin-top:18px">'+ic("clipboard",24)+'<span>'+t("sagorBanner")+(S.profile.indexOf("zzp")>=0?' <span class="tag you">'+t("forYou")+'</span>':'')+'</span></div>'+
     '<p class="foot">ExpoLife • Tula Group • '+esc(tt("conceptLabel"))+'</p>';
 }
 function vScan(){
@@ -1200,7 +1221,7 @@ function vScan(){
     '<h2>'+t("samples")+'</h2><div class="stack">'+
     Object.keys(LETTERS).sort((a,b)=>forMe(b)-forMe(a)).map(id=>{ const L = LETTERS[id], done = S.explained.indexOf(id)>=0;
       const tag = done ? '<span class="tag priv">'+t("tagDone")+'</span>' : (S.plan ? '<span class="tag you">'+esc(planName(S.plan))+'</span>' : (S.explained.length===0 ? '<span class="tag free">'+t("tagFree")+'</span>' : '<span class="tag lock">'+t("tagLocked")+'</span>'));
-      return '<button type="button" class="letterpick" data-act="pick" data-v="'+id+'"><span class="ic '+L.color+'">'+ic(L.icon)+'</span><span class="tx"><b>'+t(id+"_title",lp(id))+'</b><span>'+t(id+"_short")+(forMe(id)?' <span class="tag you">'+t("forYou")+'</span>':'')+'</span></span>'+tag+'</button>'; }).join("")+
+      return '<button type="button" class="letterpick" data-act="pick" data-v="'+id+'"><span class="ic '+L.color+'">'+ic(L.icon,23)+'</span><span class="tx"><b>'+t(id+"_title",lp(id))+'</b><span>'+t(id+"_short")+(forMe(id)?' <span class="tag you">'+t("forYou")+'</span>':'')+'</span></span>'+tag+'</button>'; }).join("")+
     '</div>';
 }
 function vBlocked(id){
@@ -1233,7 +1254,7 @@ function vExplain(id){
     '<div class="actions">'+
       (ag ? '<button type="button" class="btn done" data-act="nav" data-v="agenda">'+ic("check",18)+t("inAgenda")+'</button>' : '<button type="button" class="btn" data-act="addAgenda" data-v="'+id+'">'+ic("cal",18)+t("addAgenda")+'</button>')+
       (va ? '<button type="button" class="btn done" data-act="nav" data-v="vault">'+ic("check",18)+t("inVault")+'</button>' : '<button type="button" class="btn sec" data-act="saveVault" data-v="'+id+'">'+ic("lock",18)+t("saveVault")+'</button>')+
-      '<button type="button" class="btn sagor" data-act="sagor" data-v="'+id+'">'+ic("brief",18)+t("sagorBtn")+'</button>'+
+      '<button type="button" class="btn sagor" data-act="sagor" data-v="'+id+'">'+ic("clipboard",18)+t("sagorBtn")+'</button>'+
     '</div>';
 }
 function vAgenda(){
@@ -1278,7 +1299,7 @@ function vVault(){
   return '<h1>'+t("vtTitle")+'</h1><p class="muted">'+t("vtSub")+'</p>'+
     (S.vault.length ? '<div class="stack">'+S.vault.slice().reverse().map(v=>{ const L = meta(v.id);
       const tags = v.shared.length ? v.shared.map(w=>'<span class="tag shared">'+t("sharedWith",{who:esc(whoName(w))})+'</span>').join(" ") : '<span class="tag priv">'+ic("lock",11)+' '+t("private")+'</span>';
-      return '<div class="vitem"><div class="row"><span class="ic '+L.color+'">'+ic(L.icon)+'</span><div class="tx"><b style="color:var(--navy);font-size:14px">'+docTitle(v.id)+'</b><br><span class="small muted">'+docSub(v.id)+'</span><div style="margin-top:6px">'+tags+'</div></div></div>'+
+      return '<div class="vitem"><div class="row"><span class="ic '+L.color+'">'+ic(L.icon,23)+'</span><div class="tx"><b style="color:var(--navy);font-size:14px">'+docTitle(v.id)+'</b><br><span class="small muted">'+docSub(v.id)+'</span><div style="margin-top:6px">'+tags+'</div></div></div>'+
         '<div class="btns">'+(LETTERS[v.id] ? '<button type="button" class="btn sec" data-act="open" data-v="'+v.id+'">'+t("openEx")+'</button>' : '')+
         '<button type="button" class="btn sec" data-act="share" data-v="'+v.id+'">'+ic("share",16)+t("share")+'</button>'+
         (v.shared.length ? '<button type="button" class="btn sec" data-act="unshare" data-v="'+v.id+'">'+t("stopShare")+'</button>' : '')+'</div>'+
@@ -1295,19 +1316,19 @@ function logLine(e){
   return "";
 }
 const MODULES = [
-  {id:"money", icon:"coins", color:"ic-green", dom:"money"}, {id:"family", icon:"people", color:"ic-red", dom:"family"},
-  {id:"housing", icon:"house", color:"ic-blue", dom:"housing"}, {id:"health", icon:"heart", color:"ic-green", dom:"health"},
-  {id:"mobility", icon:"car", color:"ic-violet", dom:"mobility"}, {id:"travel", icon:"send", color:"ic-blue"},
-  {id:"docs", icon:"doc", color:"ic-orange", works:true}, {id:"edu", icon:"brief", color:"ic-violet"},
-  {id:"ins", icon:"shield", color:"ic-red"}, {id:"wealth", icon:"chart", color:"ic-green"},
-  {id:"pension", icon:"cal", color:"ic-violet"}, {id:"coach", icon:"sparkle", color:"ic-blue"}
+  {id:"money", icon:"wallet", color:"ic-green", dom:"money"}, {id:"family", icon:"family", color:"ic-red", dom:"family"},
+  {id:"housing", icon:"house", color:"ic-blue", dom:"housing"}, {id:"health", icon:"health", color:"ic-green", dom:"health"},
+  {id:"mobility", icon:"car", color:"ic-violet", dom:"mobility"}, {id:"travel", icon:"plane", color:"ic-cyan"},
+  {id:"docs", icon:"doc", color:"ic-orange", works:true}, {id:"edu", icon:"cap", color:"ic-violet"},
+  {id:"ins", icon:"shieldcheck", color:"ic-red"}, {id:"wealth", icon:"bars", color:"ic-green"},
+  {id:"pension", icon:"chair", color:"ic-violet"}, {id:"coach", icon:"robot", color:"ic-cyan"}
 ];
 function vModules(){
   const conv = UI.aiOpen ? '<div class="aiconv"><div class="bubble me">'+t("aiQ")+'</div><div class="bubble ai">'+t("aiA",{date:esc(fmtDate(deadline("woz")))})+'</div><p class="small muted" style="margin:6px 0 0">'+t("aiDemo")+'</p></div>' : '';
   return '<h1>'+t("modTitle")+'</h1><p class="muted">'+t("modSub")+'</p>'+
     '<div class="modgrid">'+MODULES.map(m=>{ const off = m.dom && !S.consent[m.dom];
       const badge = m.works ? '<span class="tag priv">'+t("modWorks")+'</span>' : off ? '<span class="tag lock">'+t("consentOffShort")+'</span>' : '<span class="tag shared">'+t("concept")+'</span>';
-      return '<button type="button" class="mod" data-act="mod" data-v="'+m.id+'"><span class="ic '+m.color+'">'+ic(m.icon)+'</span><b>'+t("mod_"+m.id)+'</b><span class="small muted">'+t("mod_"+m.id+"_d")+'</span>'+badge+'</button>'; }).join("")+'</div>'+
+      return '<button type="button" class="mod" data-act="mod" data-v="'+m.id+'"><span class="ic '+m.color+'">'+ic(m.icon,24)+'</span><b>'+t("mod_"+m.id)+'</b><span class="small muted">'+t("mod_"+m.id+"_d")+'</span>'+badge+'</button>'; }).join("")+'</div>'+
     '<div class="card aicard" style="margin-top:16px"><div style="display:flex;align-items:center;gap:8px;color:var(--blue)">'+ic("sparkle",22)+'<h3 style="font-size:18px;margin:0">Expo AI</h3> <span class="tag shared">'+t("concept")+'</span></div>'+
       '<p style="font-weight:700;color:var(--navy);margin:8px 0 4px">'+t("aiHead")+'</p><p class="small muted">'+t("aiSub")+'</p>'+
       '<ul class="aiex">'+tl("aiEx").map((x,i)=>'<li>'+ic(["doc","cal","check"][i],16)+' '+x+'</li>').join("")+'</ul>'+
@@ -1315,21 +1336,21 @@ function vModules(){
       '<div class="note" style="margin-top:10px">'+ic("info",18)+'<span>'+t("aiPrivate")+'</span></div></div>'+
     '<div class="card" style="margin-top:12px"><h3>'+t("partnersTitle")+' <span class="tag shared">'+t("concept")+'</span></h3><p class="small" style="margin:0">'+t("partnersText")+'</p></div>'+
     '<div class="actions"><button type="button" class="btn sec" data-act="nav" data-v="privacy">'+ic("shield",18)+t("pvTitle")+'</button>'+
-    '<button type="button" class="btn sec" data-act="biz">'+ic("brief",18)+t("bizBtn")+'</button></div>'+
+    '<button type="button" class="btn sec" data-act="biz">'+ic("case",18)+t("bizBtn")+'</button></div>'+
     '<div class="note ok" style="margin-top:12px">'+ic("lock",18)+'<span>'+t("privateRule")+'</span></div>';
 }
 function vPrivacy(){
   return '<button type="button" class="back" data-act="nav" data-v="modules">'+ic("left",16)+t("back")+'</button><h1>'+t("pvTitle")+'</h1><div class="note" style="margin:8px 0 4px">'+ic("shield",18)+'<span>'+t("privateRule")+'</span></div>'+
     '<h2>'+t("consentLabel")+'</h2><div class="stack">'+domainRows()+'</div>'+
     '<h2>'+t("profileLabel")+'</h2><div class="stack">'+PROFILES.map(p=>{ const on = S.profile.indexOf(p.id)>=0;
-      return '<button type="button" class="choice" data-act="prof" data-v="'+p.id+'" aria-pressed="'+on+'"><span class="ic '+p.color+'">'+ic(p.icon)+'</span><span class="tx"><b>'+t("prof_"+p.id)+'</b></span><span class="tick">'+(on?ic("check",14):"")+'</span></button>'; }).join("")+'</div>'+
+      return '<button type="button" class="choice" data-act="prof" data-v="'+p.id+'" aria-pressed="'+on+'"><span class="ic '+p.color+'">'+ic(p.icon,22)+'</span><span class="tx"><b>'+t("prof_"+p.id)+'</b></span><span class="tick">'+(on?ic("check",14):"")+'</span></button>'; }).join("")+'</div>'+
     '<h2>'+t("reviewLabel")+'</h2><div class="domrow"><span style="flex:1" class="small">'+t("reviewDesc")+'</span><button type="button" class="sw" role="switch" aria-checked="'+S.review+'" data-act="review" aria-label="'+esc(tt("reviewLabel"))+'"></button></div>'+
     '<div class="actions"><button type="button" class="btn sec" data-act="reset">'+t("reset")+'</button></div>'+
     '<p class="foot">H06 • ExpoLife • '+esc(tt("conceptLabel"))+'</p>';
 }
 
 /* ---------- Render: alles ---------- */
-const NAV = [["home","home"],["scan","scan"],["agenda","cal"],["vault","lock"],["modules","grid"]];
+const NAV = [["home","home"],["scan","scan"],["agenda","cal"],["vault","safe"],["modules","grid"]];
 function render(){
   renderTop();
   const main = document.getElementById("main"), nav = document.getElementById("nav");
@@ -1375,7 +1396,7 @@ function renderLayer(){
     h += '<div class="overlay" data-act="closeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" data-stop="1"><div class="grab"></div>'+
       '<h1 id="shT" style="font-size:19px">'+t("shareTitle")+'</h1><p class="small muted">'+docTitle(id)+'</p>'+
       '<h3 style="margin-top:12px">'+t("shareWith")+'</h3><div class="stack">'+
-      ["sagor","partner","expoinvoice"].map(o=>'<button type="button" class="choice" data-act="shWho" data-v="'+o+'" aria-pressed="'+(w===o)+'"><span class="ic '+({sagor:"ic-blue",partner:"ic-red",expoinvoice:"ic-green"}[o])+'">'+ic({sagor:"brief",partner:"people",expoinvoice:"doc"}[o])+'</span><span class="tx"><b>'+esc(whoName(o))+'</b></span><span class="tick">'+(w===o?ic("check",14):"")+'</span></button>').join("")+
+      ["sagor","partner","expoinvoice"].map(o=>'<button type="button" class="choice" data-act="shWho" data-v="'+o+'" aria-pressed="'+(w===o)+'"><span class="ic '+({sagor:"ic-blue",partner:"ic-red",expoinvoice:"ic-green"}[o])+'">'+ic({sagor:"clipboard",partner:"family",expoinvoice:"receipt"}[o])+'</span><span class="tx"><b>'+esc(whoName(o))+'</b></span><span class="tick">'+(w===o?ic("check",14):"")+'</span></button>').join("")+
       '</div><label class="check" style="margin-top:12px"><input type="checkbox" data-chg="shok"'+(UI.sheet.ok?" checked":"")+'><span>'+t("shareConsent",{who:esc(whoName(w))})+'</span></label>'+
       '<div class="actions"><button type="button" class="btn" id="shgo" data-act="shConfirm"'+(UI.sheet.ok?"":" disabled")+'>'+ic("share",18)+t("shareConfirm")+'</button><button type="button" class="btn ghost" data-act="closeSheet">'+t("cancel")+'</button></div></div></div>';
   }
