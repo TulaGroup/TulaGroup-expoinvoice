@@ -1,0 +1,9 @@
+{
+  "name": "expolife-kern-referentie",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Uitvoerbare specificatie van ExpoLife-kernregels (geen app, geen opslag, geen netwerk). Over te nemen in de echte ExpoLife-codebase.",
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}

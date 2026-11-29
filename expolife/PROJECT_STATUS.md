@@ -2,6 +2,12 @@
 
 _Laatst bijgewerkt: 29-11-2026 · Stap 1 klaar (samengevoegde versie) + iconenset + voorbereiding stap 2 · Concept • Demogegevens_
 
+## Nieuw: kern betrouwbaar verbinden (opdracht 29-11-2026)
+- **De echte ExpoLife-app (L01–L12, SR, Ilir-demo, V24, ExpoCore, overdracht Mike) staat niet in deze repository** en kon niet gekoppeld worden. Er is daarom geen vervangende app gebouwd.
+- Opgeleverd: `kern/` = uitvoerbare specificatie (domeinregels geld, termijnen, acties, documenten met bronbewijs, rechten, delen met Sagor, taken, AI-context, eigen risico, herstel), **30/30 tests geslaagd** op referentieniveau. Plus `kern/SPECIFICATIE_EN_INVENTARIS.md` met inventaris, bevindingen (o.a. publieke blob-URL's in ExpoInvoice), status van de 16 acceptatieproeven en kostenhypothese € 4,99.
+- Niets is echt geïntegreerd of in productie geverifieerd. Benodigd: de repository van de echte app (zie §10 van de specificatie).
+
+
 ## Nieuw: iconenset v1 (29-11-2026)
 - **25 diensticonen in eigen ontwerp** (geen iconenbibliotheek, geen licentie nodig): de 12 modules, werk, zzp, Belastingdienst, Toeslagen, gemeente, CJIB, btw, "Sagor regelt het", Expo AI, kluis, agenda, scannen en privacy. Ook de interface-iconen zijn in dezelfde stijl opnieuw getekend.
 - Stijl: 24px-raster, lijndikte 1,8, ronde uiteinden, **duotone** (lijn + vlak op 16%), op een zachte kleurtegel met verloop. Kleuren volgen je ontwerpbeeld (groen, roze, blauw, paars, oranje, cyaan, navy).
@@ -41,6 +47,7 @@ Behouden uit deze versie: 5 voorbeeldbrieven, profiel → "Voor jou", delen met 
 | `expolife-rekenmodel.xlsx` | Rekenmodel: aannames (geel), uitkomsten 250/1.000/5.000, gevoeligheid | GEBOUWD, formules GETEST |
 | `expolife-woordenlijst.xlsx` | 33 vaktermen NL/EN/SQ/MK met kolommen voor de controleur | GEBOUWD, NIET gecontroleerd |
 | `GEBRUIKERSTEST.md` | Script gebruikerstest met scorekaart en beslisregels | ONTWERP |
+| `kern/` | Uitvoerbare specificatie + 30 tests + specificatiedocument | Lokaal getest (referentie) |
 | `iconen/` | Iconenset v1: 25 SVG-tegels, 25 lijniconen, overzichtspagina, generator | GEBOUWD |
 | `PROJECT_STATUS.md` | Dit bestand | – |
 
